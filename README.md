@@ -243,6 +243,8 @@ python -m pytest -v
 │   ├── ev_battery_test_data.xlsx
 │   ├── ev_battery_dataset.csv
 │   └── battery_readings.csv     # 15 dataset preview rows + 5 live ESP32 serial captures
+├── docs/
+│   └── report/                  # BMSCE 23CS5PWMIP report PDF, generators & figures
 ├── models/                      # Trained .pkl models & fault label encoder
 ├── outputs/                     # model_metrics.json, dataset_profile.json
 ├── tests/                       # Pytest suite (API, ML/dataset, C++ export parity, safety, serial)
