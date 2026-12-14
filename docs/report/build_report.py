@@ -166,26 +166,34 @@ def build_pdf():
         story = []
 
         # --- PAGE 1: COVER PAGE ---
-        story.append(Spacer(1, 0.8 * cm))
+        story.append(Spacer(1, 0.2 * cm))
         story.append(Paragraph(PROJECT_TITLE, styles["TitleMain"]))
-        story.append(Spacer(1, 1.2 * cm))
+        story.append(Spacer(1, 0.5 * cm))
+        vtu_logo = REPORT_DIR / "VTU-Logojpg.jpg"
+        if vtu_logo.exists():
+            story.append(Image(str(vtu_logo), width=2.8 * cm, height=2.8 * cm))
+            story.append(Spacer(1, 0.4 * cm))
         story.append(Paragraph("MINI PROJECT REPORT", styles["SubBoldCenter"]))
-        story.append(Spacer(1, 0.3 * cm))
+        story.append(Spacer(1, 0.15 * cm))
         story.append(Paragraph("Submitted by", styles["SubItalicCenter"]))
-        story.append(Spacer(1, 0.4 * cm))
+        story.append(Spacer(1, 0.25 * cm))
         for _, name, usn in TEAM:
             story.append(Paragraph(f"{name} ({usn})", styles["CenterBody"]))
-        story.append(Spacer(1, 0.9 * cm))
+        story.append(Spacer(1, 0.5 * cm))
         story.append(Paragraph("in partial fulfillment for the award of the degree of", styles["SubItalicCenter"]))
-        story.append(Spacer(1, 0.2 * cm))
+        story.append(Spacer(1, 0.1 * cm))
         story.append(Paragraph("BACHELOR OF ENGINEERING", styles["SubBoldCenter"]))
         story.append(Paragraph("in", styles["CenterBody"]))
         story.append(Paragraph("COMPUTER SCIENCE AND ENGINEERING", styles["SubBoldCenter"]))
-        story.append(Spacer(1, 0.9 * cm))
+        story.append(Spacer(1, 0.5 * cm))
         story.append(Paragraph("Under the Guidance of", styles["CenterBody"]))
         story.append(Paragraph(f"<b>{GUIDE_NAME}</b>", styles["CenterBody"]))
         story.append(Paragraph(GUIDE_DESIG, styles["CenterBody"]))
-        story.append(Spacer(1, 1.8 * cm))
+        story.append(Spacer(1, 0.7 * cm))
+        bmsce_logo = REPORT_DIR / "bmscelogo.jpg"
+        if bmsce_logo.exists():
+            story.append(Image(str(bmsce_logo), width=2.6 * cm, height=2.6 * cm))
+            story.append(Spacer(1, 0.3 * cm))
         story.append(Paragraph("<b>B.M.S. COLLEGE OF ENGINEERING</b>", styles["SubBoldCenter"]))
         story.append(Paragraph("(Autonomous Institution under VTU)", styles["CenterBody"]))
         story.append(Paragraph("BENGALURU - 560019", styles["CenterBody"]))

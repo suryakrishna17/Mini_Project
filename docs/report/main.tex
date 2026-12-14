@@ -1,0 +1,373 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage{times}              % Times New Roman font
+\usepackage{setspace}           % Line spacing
+\usepackage[a4paper, left=1.5in, right=1in, top=1in, bottom=1in]{geometry}
+\usepackage{titlesec}           % Chapter/section formatting
+\usepackage{fancyhdr}           % Header/Footer
+\usepackage{graphicx}           % Figures
+\usepackage{hyperref}           % Hyperlinks
+\usepackage{tocloft}            % TOC formatting
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{etoolbox}
+
+% Line spacing
+\onehalfspacing
+
+% Title formatting
+\titleformat{\chapter}[hang]{\bfseries\centering\LARGE}{Chapter \thechapter}{1em}{}
+\titleformat{\section}[hang]{\bfseries\Large}{\thesection}{1em}{}
+
+% Fancy Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textit{Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection}}
+\lfoot{\textit{Dept. of CSE, BMSCE}}
+\rfoot{\textit{Page \thepage}}
+
+% Make chapter pages use fancy style
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
+\begin{document}
+
+% ---------- FRONT MATTER: ROMAN NUMBERS ----------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ----- Title Page -----
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  {\Huge \textbf{Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection}}\\[1.0cm]
+  \includegraphics[width=0.18\linewidth]{VTU-Logojpg.jpg}\\[0.9cm]
+  {\Large \textbf{MINI PROJECT REPORT}}\\[0.2cm]
+  {\large \textit{Submitted by}}\\[0.5cm]
+  {\large Saachi R Katti (1BF24CS259)}\\
+  {\large Surya Krishna (1BF24CS307)}\\
+  {\large Rohan Raghu Prasad (1BF24CS255)}\\
+  {\large Rudra Singh (1BF24CS257)}\\[0.7cm]
+  {\itshape in partial fulfillment for the award of the degree of}\\[0.15cm]
+  {\Large \textbf{BACHELOR OF ENGINEERING}}\\[0.2cm]
+  {\large in}\\[0.2cm]
+  {\Large \textbf{COMPUTER SCIENCE AND ENGINEERING}}\\[0.9cm]
+  {\large Under the Guidance of}\\
+  {\large \textbf{Dr. Umadevi V}}\\
+  {\large Professor, Department of CSE, BMSCE}
+  \vfill
+  \includegraphics[width=0.18\linewidth]{bmscelogo.jpg}\\[0.5cm]
+  {\Large \textbf{B.M.S. COLLEGE OF ENGINEERING}}\\
+  {\large (Autonomous Institution under VTU)}\\
+  {\large BENGALURU - 560019}\\
+  {\large Academic Year - 2026--2027}
+
+\end{titlepage}
+
+% ----- Certificate -----
+\chapter*{Certificate}
+\thispagestyle{empty}
+\vspace{1.5cm}
+This is to certify that the mini project report entitled \textbf{Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection} is a bonafide work carried out by \textbf{Saachi R Katti (USN: 1BF24CS259), Surya Krishna (USN: 1BF24CS307), Rohan Raghu Prasad (USN: 1BF24CS255), Rudra Singh (USN: 1BF24CS257)} in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Engineering} in \textbf{Computer Science and Engineering}, under my supervision during the academic year 2026--2027. The project report has been approved as it satisfies the academic requirements in respect of Mini Project (23CS5PWMIP) work prescribed for the said degree.
+
+\vspace{2cm}
+\begin{flushleft}
+Guide Signature\hspace{80mm} HoD Signature \\
+(Dr. Umadevi V) \hspace{75mm} Dr. Kavitha Sooda
+\end{flushleft}
+\vspace{2cm}
+\begin{flushleft}
+Name and signature of Examiners along with date \\
+\vspace{1cm}
+Examiner 1 \\
+\vspace{1cm}
+Examiner 2 \\
+\end{flushleft}
+
+% ----- Abstract -----
+\chapter*{Abstract}
+\thispagestyle{empty}
+The rapid global transition toward electric vehicles (EVs) places unprecedented reliability demands on lithium-ion battery packs, where electrical and thermal faults---such as overvoltage, deep undervoltage, excessive discharge current, elevated cell temperature, internal short circuits, and accelerated self-discharge---can degrade capacity or trigger thermal runaway. Conventional single-threshold battery management checks often fail to capture multivariate correlations or subtle temporal drift, while purely cloud-dependent monitoring introduces latency and connectivity fragility.
+
+This project presents an \textbf{Edge-Based Electric Vehicle Battery Monitoring and Anomaly Detection} platform (\textit{EV FaultGuard}) designed for low-cost embedded edge hardware paired with a full-stack diagnostic cockpit. On the edge node, an ESP32 microcontroller samples pack voltage and load current via an INA219 sensor, battery surface temperature via a DS18B20 1-Wire probe, and ambient temperature and relative humidity via a DHT22 sensor, rendering local status on an ILI9341 TFT display with buzzer and LED warnings.
+
+To combine edge autonomy with rich fault explainability, a dual-paradigm machine learning pipeline is trained on a 240-sample reference dataset spanning six operating scenarios (Normal, High Battery Temperature, Overvoltage, Undervoltage, High Current, and Hot Environment). An unsupervised 5-feature Isolation Forest (\texttt{iforest\_b}, 200 trees) trained exclusively on normal baseline readings achieves 85.0\% binary accuracy and 0.9011 F1-score, and is serialized into a zero-dependency C++ header (\texttt{esp32\_model\_data.h}) verified for bit-level decision parity with scikit-learn.
+
+On the host FastAPI server and React 19 telemetry cockpit, supervised multi-class classifiers---Random Forest (100.0\% 6-class accuracy) and XGBoost (95.0\% 6-class accuracy)---identify specific fault categories alongside calibrated time-series safety indicators including rolling z-scores, thermal rise rate ($dT/dt$), MAD peer-cell outlier persistence, and resting OLS self-discharge slope estimation. Live ESP32 telemetry captured over Wi-Fi or USB serial---demonstrated using 20 real hardware and log samples in \texttt{battery\_readings.csv}---supports guarded unsupervised retraining to adapt edge baselines over time. Automated verification across 16 pytest test cases confirms end-to-end correctness across dataset loading, ML inference, C++ export parity, safety rules, and REST APIs.
+
+%-------------Declaration ----------
+\chapter*{DECLARATION}
+\thispagestyle{empty}
+We, hereby declare that the Mini Project work entitled \textbf{Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection} is a bonafide work and has been carried out by us under the guidance of Dr. Umadevi V, Professor, Department of Computer Science and Engineering, B.M.S. College of Engineering, Bengaluru, in partial fulfillment of the requirements of the degree of Bachelor of Engineering in Computer Science and Engineering of Visvesvaraya Technological University, Belagavi. We further declare that, to the best of our knowledge and belief, this project has not been submitted either in part or in full to any other university for the award of any degree.
+\vspace{0.3cm}
+\begin{flushleft}
+Candidate details:
+\end{flushleft}
+\vspace{0.1cm}
+\begin{center}
+\begin{tabular}{|c|l|c|c|}
+\hline
+\textbf{SL. NO.} & \textbf{Student Name} & \textbf{USN} & \textbf{Student's Signature} \\
+\hline
+1 & Saachi R Katti & 1BF24CS259 & \\
+\hline
+2 & Surya Krishna & 1BF24CS307 & \\
+\hline
+3 & Rohan Raghu Prasad & 1BF24CS255 & \\
+\hline
+4 & Rudra Singh & 1BF24CS257 & \\
+\hline
+\end{tabular}
+\end{center}
+\begin{flushleft}
+Place: Bengaluru \\
+Date: \\
+\end{flushleft}
+Certified that these candidates are students of Computer Science and Engineering Department of B.M.S. College of Engineering. They have carried out the mini project work titled ``\textbf{Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection}'' as Mini Project work. It is in partial fulfillment for completing the requirement for the award of B.E. degree by VTU.
+\vspace{1cm}
+\begin{flushleft}
+Guide Name: Dr. Umadevi V \\
+Date: \\
+Signature \\
+\end{flushleft}
+
+% ----- Acknowledgment -----
+\chapter*{Acknowledgment}
+\thispagestyle{empty}
+We would like to extend our heartfelt gratitude to all the people involved in completing the Mini Project report successfully. Firstly, we thank our project guide \textbf{Dr. Umadevi V}, Professor of the Department of Computer Science and Engineering, B.M.S. College of Engineering, for her constant guidance and motivating suggestions throughout the project.
+\par\medskip
+We would like to show our respect to \textbf{Dr. Kavitha Sooda}, Head of the Department of Computer Science and Engineering, for providing us with necessary facilities and support in completing the project.
+\par\medskip
+In addition, we would like to acknowledge the valuable suggestions made by other faculties from the Department of Computer Science and Engineering along with motivation provided by our friends and colleagues. Lastly, we would like to extend our thanks to our parents for supporting and guiding us in this process.
+\newpage
+
+% ----- TOC, LoF, LoT -----
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+\listoffigures
+\thispagestyle{empty}
+\newpage
+\listoftables
+\thispagestyle{empty}
+
+% ---------- MAIN MATTER: ARABIC NUMBERS ----------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\centering\Large}
+{\chaptername\ \thechapter}
+{0.5cm}
+{\Large}
+
+\chapter{Introduction}
+\section{Background}
+The rapid transition from internal combustion vehicles to electric vehicles (EVs) relies heavily on lithium-ion battery packs operating safely across diverse thermal and electrical load profiles. Abnormal events such as overvoltage during charging, deep undervoltage under load, excessive discharge current, elevated cell temperature, and ambient heat stress accelerate degradation and can initiate hazardous thermal runaway \cite{ref1,ref8}. While laboratory Battery Management Systems (BMS) monitor basic limits, low-cost on-vehicle edge systems that combine sensor fusion, machine learning anomaly detection, and real-time visualization remain limited.
+
+To address this gap, this project implements an edge-to-cloud battery monitoring and fault diagnosis platform centered on an ESP32 microcontroller and a FastAPI + React web cockpit. An unsupervised Isolation Forest trained on normal operating baselines executes directly on the ESP32 in C++ without cloud dependency, while supervised Random Forest and XGBoost classifiers on the host workstation provide multi-class fault attribution alongside time-series safety heuristics.
+
+\section{Motivation}
+Early detection of battery faults protects passengers, prevents irreversible pack damage, and reduces maintenance costs for EV owners and fleet operators. Incorporating both battery-internal measurements (voltage, current, cell surface temperature) and external environmental context (ambient temperature and relative humidity) enables models to distinguish true internal faults from harsh operating environments.
+
+\section{Scope of the Project}
+The scope covers end-to-end telemetry acquisition, dual-paradigm machine learning, embedded C++ export, and interactive fault visualization: (1) ESP32 hardware firmware interfacing INA219, DS18B20, DHT22, ILI9341 TFT, buzzer, and status LED, plus a Wokwi virtual simulation; (2) offline training and comparison of Isolation Forest (3-feature and 5-feature), Random Forest, and XGBoost models on 240 labeled reference samples; (3) bit-verified C++ header serialization for standalone ESP32 inference; and (4) Wi-Fi/USB serial telemetry ingestion with guarded unsupervised retraining.
+
+\section{Problem Statement}
+Conventional low-cost battery monitors rely on static single-variable thresholds that cannot capture multivariate fault patterns or temporal drift, whereas cloud-only deep learning pipelines require high bandwidth and fail during connectivity outages. There is a clear need for an interpretable, edge-capable EV battery monitoring prototype that runs lightweight anomaly detection locally on an ESP32 while providing multi-class fault diagnosis, time-series safety indicators, and live baseline retraining on a companion diagnostic dashboard.
+
+\section{SDG Justification}
+This project aligns directly with \textbf{United Nations Sustainable Development Goal 7 (SDG 7): Affordable and Clean Energy --- Target 7.3 (Improve energy efficiency)}. By continuously monitoring lithium-ion battery health, detecting early electrical and thermal anomalies, and enabling timely intervention before catastrophic cell failure, the system extends battery pack lifespan, reduces premature lithium-ion waste, and promotes safer, more reliable adoption of clean electric mobility.
+
+\chapter{Literature Survey}
+\section{Summarize Literature Review}
+Li et al. (2024) \cite{ref1} proposed an efficient EV battery fault monitoring framework advancing from detection to quantitative severity estimation, combining correlation-based feature selection, RNN-LSTM-BNN probabilistic thresholds, and DBSCAN clustering to achieve a 42.69\% RMSE reduction and F1-scores above 0.96.
+
+Li et al. (2025) \cite{ref2} introduced a feature-engineering-driven multi-scale voltage anomaly detection approach for real-world EV lithium-ion packs using dimensionless indicators, Laplacian score selection, and adaptive DBSCAN, reaching 96.95\% accuracy, 3.2\% FPR, and 97.18\% AUC.
+
+Yu et al. (2025) \cite{ref3} addressed limited labeled fault data by applying unsupervised learning over time-domain, frequency-domain, and internal-resistance features from real-world EV streams, achieving thermal runaway early warnings more than seven days ahead of failure.
+
+Sepasiahooyi and Abdollahi (2024) \cite{ref4} studied battery aging across cells up to seven years old, deploying adaptive observers to isolate 0.05 V and 0.1 V voltage-sensor bias faults despite changing capacity and resistance.
+
+Sujit et al. (2025) \cite{ref5} designed an IoT and blockchain-enabled BMS using LightGBM for demand prediction and charging optimization, reporting 96.52\% accuracy, 97.93\% precision, and 96.11\% recall.
+
+Sun et al. (2023) \cite{ref6} developed a Gated Recurrent Unit Variational Autoencoder (GRU-VAE) over sliding multivariate windows for power battery anomaly detection, achieving 11/11 recall and 11/13 precision.
+
+Jia et al. (2025) \cite{ref7} presented a multidimensional capacity degradation anomaly framework using stacking models and mileage-time degradation rates (RoCD), achieving a 2.34\% capacity prediction error.
+
+Li et al. (2025) \cite{ref8} surveyed lithium-ion anomaly detection methods across knowledge-based, model-based, statistical, and ML paradigms, highlighting cloud-edge collaboration and limited-label learning.
+
+Tang et al. (2025) \cite{ref9} developed a cloud-based anomaly localization and classification architecture validated across 25 EVs, achieving over 98\% accuracy across high-, medium-, and low-risk tiers.
+
+Zhao et al. (2024) \cite{ref10} combined CNN-GRU hybrid networks with multi-threshold residuals for electric scooters, issuing overvoltage warnings 630 s and undervoltage warnings 860 s earlier than conventional BMS alarms.
+
+Nisha et al. (2025) \cite{ref11} demonstrated a TinyML neural monitor exported as a C header to an ESP32 with INA219 and DS18B20 sensors, achieving 0.0854 MAE within 17.7 KB (31\% flash, 10\% SRAM).
+
+Crocioni et al. (2020) \cite{ref12} benchmarked quantized CNN, LSTM, and GRU models on STM32 microcontrollers, showing 8-bit quantization halves memory footprints with minimal RMSE loss.
+
+Weng et al. (2024) \cite{ref13} applied 8-bit quantized temporal convolutional networks (TCN) on Arduino Nano 33 BLE Sense, compressing memory by 21x--39x with ~5 ms inference latency.
+
+Gozuoglu and Elhattab (2026) \cite{ref14} introduced a multi-tier edge computing pipeline where an ESP32 runs lightweight TinyML trees alongside causal rules, cutting inference latency to 0.2 s versus 0.8--1.2 s for cloud round-trips while achieving 94.8\% accuracy.
+
+Avinash and Rammohan (2024) \cite{ref15} proposed Level-Shift Anomaly Detection validated against MATLAB/Simulink and thermal sensors, outperforming Elliptical Envelope and baseline Isolation Forest on threshold faults.
+
+Liao et al. (2025) \cite{ref16} introduced SL-DSVDD, a scale-learning deep support vector data description network achieving 0.997--1.000 AUC and outperforming DevNet by 0.0863 AUC.
+
+\chapter{Software and Hardware Requirement Specification}
+\section{Software Requirements}
+The software stack supports reproducible offline training, embedded C++ serialization, REST inference, and responsive dashboard visualization.
+\begin{table}[h]
+\centering
+\caption{Software Requirements Specification}
+\begin{tabular}{|l|p{5cm}|p{6cm}|}
+\hline
+\textbf{Layer} & \textbf{Technology / Package} & \textbf{Purpose} \\
+\hline
+Runtime & Python 3.14, Node.js v22 & Backend ML/API execution and frontend build \\
+\hline
+Backend API & FastAPI, Uvicorn, Pydantic & REST inference, Wi-Fi CSV ingestion, SPA serving \\
+\hline
+ML & scikit-learn 1.9, XGBoost 3.3, Pandas, Joblib & Isolation Forest, Random Forest, XGBoost, XLSX fallback \\
+\hline
+Frontend & React 19, Vite 6, Tailwind CSS 4 & OLED cockpit, Virtual TFT, SVG charts, Model Arena \\
+\hline
+Embedded & Arduino IDE / ESP32, Wokwi & On-device C++ inference and virtual simulation \\
+\hline
+Testing & Pytest 9.1, TestClient & Automated unit, parity, safety, and API verification \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Hardware Requirements}
+The physical edge node monitors a 2S lithium-ion pack via INA219, DS18B20, DHT22, ILI9341 TFT, buzzer, and status LED.
+\begin{table}[h]
+\centering
+\caption{Hardware Requirements and Pin Mapping}
+\begin{tabular}{|l|p{5cm}|p{6cm}|}
+\hline
+\textbf{Component} & \textbf{Interface / Pins} & \textbf{Functional Role} \\
+\hline
+ESP32 DevKit v1 & Wi-Fi STA, UART 115200 & 200-tree Isolation Forest inference \& telemetry \\
+\hline
+INA219 & I2C (SDA 21, SCL 22) & Measures 2S pack voltage (/2) and load current \\
+\hline
+DS18B20 & 1-Wire (GPIO 4, 4.7k pull-up) & Battery surface temperature ($^\circ$C) \\
+\hline
+DHT22 & Digital (GPIO 13, 10k pull-up) & Ambient temperature ($^\circ$C) and humidity (\%) \\
+\hline
+ILI9341 TFT & SPI (18/19/23, CS 5, DC 15, RST 2) & Local sensor and status display \\
+\hline
+Buzzer \& LED & GPIO 27 (PWM), GPIO 32 (LED) & 1 Hz (700 Hz) slow \& 4 Hz (2400 Hz) fast alerts \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{Design}
+\section{High Level Design}
+The architecture follows a decoupled edge-to-cloud design (Figure \ref{fig:arch}). First-line anomaly screening executes every 2 seconds directly on the ESP32, while telemetry packets stream to FastAPI via HTTP JSON POST (\texttt{/api/telemetry/ingest}) or USB serial for multi-class classification and time-series safety analytics.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig1_architecture.png}
+\caption{High-Level Edge-to-Cloud Architecture of EV FaultGuard}
+\label{fig:arch}
+\end{figure}
+
+\section{Detailed Design}
+Single-cell cutoffs in \texttt{backend/safety\_engine.py} are calibrated to \texttt{UNDERVOLTAGE\_THRESHOLD\_V = 2.95 V} and \texttt{OVERVOLTAGE\_THRESHOLD\_V = 4.15 V} alongside \texttt{HIGH\_BATTERY\_TEMP\_C = 45.0 $^\circ$C}, \texttt{THERMAL\_RUNAWAY\_TEMP\_C = 55.0 $^\circ$C}, \texttt{HIGH\_CURRENT\_A = 3.0 A}, and \texttt{HOT\_AMBIENT\_TEMP\_C = 35.0 $^\circ$C}. Dynamic indicators compute 5-minute rolling z-scores ($|z| > 3.0$), thermal rise rate ($dT/dt \ge 1.0~^\circ\text{C/min}$), MAD peer-cell persistence ($|z| > 3.5$ for 3 consecutive samples), and 1-hour OLS rest self-discharge slope ($< -0.05\text{ V/hr}$). Hardcoded Wi-Fi credentials are isolated via gitignored \texttt{config.h} from \texttt{config.example.h}.
+
+\chapter{Implementation}
+\section{Proposed Methodology}
+The 240-sample dataset (\texttt{data/ev\_battery\_dataset.csv} and \texttt{ev\_battery\_test\_data.xlsx}) is partitioned with a stratified 75/25 split (180 train, 60 test). Unsupervised Isolation Forests (\texttt{iforest\_a}, \texttt{iforest\_b}) fit solely on normal training rows (30 samples), while supervised Random Forest and XGBoost models fit across all 180 training rows and 6 classes.
+
+\section{Algorithm used for Implementation}
+\textbf{Isolation Forest:} Trains 200 random isolation trees (\texttt{contamination = 0.05}) over median-imputed features and exports \texttt{iforest\_b} into C++ \texttt{constexpr} node arrays (\texttt{esp32\_model\_data.h}). \textbf{Random Forest \& XGBoost:} A 200-tree Random Forest and 150-estimator XGBoost classifier (\texttt{max\_depth = 4}, \texttt{learning\_rate = 0.1}) classify all 6 fault categories with class probabilities.
+
+\section{Tools and Technologies Used}
+Python 3.14, FastAPI, Uvicorn, scikit-learn, XGBoost, Pandas, React 19, Vite 6, Tailwind CSS 4, ESP32 Arduino C++, and Wokwi simulation.
+
+\section{Testing}
+Automated verification across 16 \texttt{pytest} test cases validates CSV/XLSX parity, loading of the 20-row capture \texttt{data/battery\_readings.csv}, safety indicators, bit-level C++ traversal parity against scikit-learn, serial CSV/JSON parsing, and FastAPI REST endpoints.
+
+\chapter{Result and Discussion}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig2_dataset_distributions.png}
+\caption{Sensor Distributions Across All 6 Dataset Scenarios (n = 240)}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Evaluated Model Performance on Held-Out Test Split (n = 60)}
+\begin{tabular}{|l|l|l|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Paradigm} & \textbf{Features} & \textbf{Bin Acc} & \textbf{Bin F1} & \textbf{6-Class Acc} \\
+\hline
+\texttt{iforest\_a} & Unsupervised & V, I, T\_bat & 80.0\% & 0.8636 & --- \\
+\hline
+\texttt{iforest\_b} (ESP32) & Unsupervised & V, I, T\_bat, T\_amb, RH & 85.0\% & 0.9011 & --- \\
+\hline
+\texttt{rf\_classifier} & Supervised & V, I, T\_bat, T\_amb & 100.0\% & 1.0000 & 100.0\% \\
+\hline
+\texttt{xgb\_classifier} & Supervised & V, I, T\_bat, T\_amb & 100.0\% & 1.0000 & 95.0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig3_model_comparison.png}
+\caption{Model Benchmark Comparison and Random Forest Feature Importances}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig4_confusion_matrices.png}
+\caption{Confusion Matrices for ESP32 Edge Model (iforest\_b) and Random Forest}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig5_hardware_capture.png}
+\caption{Captured Telemetry Stream (data/battery\_readings.csv)}
+\end{figure}
+
+\chapter{Conclusion and Future Work}
+The project successfully implemented an edge-to-cloud EV battery monitoring and fault detection prototype uniting on-device ESP32 Isolation Forest inference (85.0\% accuracy, 0.9011 F1) with host-side Random Forest (100.0\% 6-class accuracy) and XGBoost (95.0\% 6-class accuracy) classifiers, calibrated BMS time-series alerts, and a React/FastAPI cockpit. Future enhancements include validation on real multi-cycle aging datasets (NASA/CALCE), per-cell AFE hardware (e.g., BQ76920), and Coulomb-counting SoC/SoH estimation with MQTT/OTA updates.
+
+\clearpage
+\renewcommand{\bibname}{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Li et al., ``Efficient battery fault monitoring in electric vehicles: Advancing from detection to quantification,'' \textit{Energy}, vol. 313, p. 134150, 2024.
+\bibitem{ref2} S. Li et al., ``Feature engineering-driven multi-scale voltage anomaly detection for Lithium-ion batteries in real-world electric vehicles,'' \textit{Applied Energy}, vol. 377, Part C, p. 124634, 2025.
+\bibitem{ref3} Q. Yu et al., ``Unsupervised learning for lithium-ion batteries fault diagnosis and thermal runaway early warning in real-world electric vehicles,'' \textit{Journal of Energy Storage}, vol. 109, p. 115194, 2025.
+\bibitem{ref4} S. Sepasiahooyi and F. Abdollahi, ``Fault detection of new and aged lithium-ion battery cells in electric vehicles,'' \textit{Green Energy and Intelligent Transportation}, vol. 3, no. 3, p. 100165, 2024.
+\bibitem{ref5} K. Sujit et al., ``An efficient battery management system for electric vehicles using IoT \& Blockchain,'' \textit{Results in Engineering}, vol. 27, p. 106284, 2025.
+\bibitem{ref6} C. Sun et al., ``Anomaly detection of power battery pack using gated recurrent units based variational autoencoder,'' \textit{Applied Soft Computing}, vol. 132, p. 109903, 2023.
+\bibitem{ref7} Z. Jia et al., ``A multidimensional anomaly detection framework for battery capacity degradation in electric vehicles using real-world data,'' \textit{Energy}, vol. 335, p. 138240, 2025.
+\bibitem{ref8} X. Li, Q. Wang, C. Xu, Y. Wu, and L. Li, ``Survey of Lithium-Ion Battery Anomaly Detection Methods in Electric Vehicles,'' \textit{IEEE Trans. Transp. Electrific.}, vol. 11, no. 1, pp. 4189--4201, Feb. 2025.
+\bibitem{ref9} A. Tang et al., ``Cloud-Based Li-ion Battery Anomaly Detection, Localization and Classification,'' \textit{IEEE Trans. Ind. Inform.}, vol. 21, no. 3, pp. 2650--2658, 2025.
+\bibitem{ref10} H. Zhao et al., ``Voltage Fault Diagnosis and Prognostic of Lithium-Ion Batteries in Electric Scooters Based on Hybrid Neural Network and Multiple Thresholds,'' \textit{Journal of Power Sources}, vol. 618, p. 235197, 2024.
+\bibitem{ref11} K. L. Nisha et al., ``Optimizing battery life: a TinyML approach to lithium-ion battery health monitoring,'' \textit{IAES Int. J. Artif. Intell.}, vol. 14, no. 5, pp. 3858--3868, 2025.
+\bibitem{ref12} G. Crocioni, D. Pau, J.-M. Delorme, and G. Gruosso, ``Li-Ion Batteries Parameter Estimation With Tiny Neural Networks Embedded on Intelligent IoT Microcontrollers,'' \textit{IEEE Access}, vol. 8, pp. 122135--122146, 2020.
+\bibitem{ref13} Y. Weng, W. Guan, and C. Ababei, ``Prediction of Remaining Useful Life and Cell Temperature for Li-ion Batteries using TinyML,'' \textit{IEEE MWSCAS}, 2024.
+\bibitem{ref14} A. Gozuoglu and M. Elhattab, ``Lightweight Real-Time Energy Anomaly Detection And Rule-Based Causal Reasoning Using Multi-Tier Edge Computing,'' \textit{Bitlis Eren Univ. J. Sci.}, vol. 15, no. 2, pp. 515--529, 2026.
+\bibitem{ref15} D. H. Avinash and A. Rammohan, ``Integrating Level Shift Anomaly Detection for Fault Diagnosis of Battery Management System for Lithium-Ion Batteries,'' \textit{IEEE Access}, vol. 12, pp. 116071--116084, 2024.
+\bibitem{ref16} C. Liao et al., ``SL-DSVDD: Scale learning based deep support vector data description network for EV battery anomaly detection,'' \textit{Journal of Energy Storage}, vol. 134, Part A, p. 118076, 2025.
+\end{thebibliography}
+
+% ----- Appendices -----
+\newpage
+\appendix
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\thesection}{\Roman{section}}
+
+\section{Appendix A: Similarity report, AI Generated report}
+Attach the institutional similarity report and AI-generated content verification report here prior to final departmental submission for Mini Project (23CS5PWMIP).
+\clearpage
+
+\end{document}
