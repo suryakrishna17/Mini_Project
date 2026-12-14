@@ -120,13 +120,25 @@ flowchart TD
     J -->|"Regenerate Header"| C
 ```
 
-<details>
-<summary><strong>🔌 Hardware Wiring Diagram (ESP32 + INA219 + DS18B20 + DHT22 + ILI9341)</strong></summary>
-<br>
+---
+
+## 🔌 Hardware Circuit & Wiring Schematic
+
 <p align="center">
-  <img src="hardware/hardware_wiring.svg" alt="ESP32 Battery Monitor Wiring Diagram" width="760"/>
+  <img src="hardware/circuit_diagram.png" alt="ESP32 EV Battery Monitor Circuit Diagram (INA219, L298N, DS18B20, DHT22, ILI9341 TFT, Buzzer & LED)" width="900"/>
 </p>
-</details>
+
+> Vector schematic: [`hardware/circuit_diagram.svg`](hardware/circuit_diagram.svg) · Conceptual safety wiring: [`hardware/hardware_wiring.svg`](hardware/hardware_wiring.svg)
+
+| Module / Load | Connections to ESP32 / Power Rail | Notes |
+|---|---|---|
+| **2S Battery Pack** | `+ (VBAT+)` -> `INA219 VIN+`; `- (GND)` -> Common `GND` | Protected 2S 18650 pack (`6.0–8.4 V`) |
+| **INA219 Sensor** | `VIN-` -> `L298N 12V (Vs)`; `VCC` -> `3V3`; `SDA/SCL` -> `GPIO 21 / 22` | High-side current/voltage sense (`0x40`) |
+| **L298N + Motors 1 & 2** | `5V OUT` -> `ESP32 VIN`; `IN1/IN3` -> `3V3`; `IN2/IN4` -> `GND`; `OUT1–4` -> Motors | Dual DC load stage powered via INA219 |
+| **DS18B20 Probe** | `VCC` -> `3V3`; `GND` -> `GND`; `DATA` -> `GPIO 4` (`4.7 kΩ` pull-up to `3V3`) | Battery surface temperature |
+| **DHT22 Sensor** | `VCC` -> `3V3`; `GND` -> `GND`; `DATA` -> `GPIO 13` (`10 kΩ` pull-up to `3V3`) | Ambient temperature & relative humidity |
+| **2.8" ILI9341 TFT** | `CS: GPIO 5`, `RST: GPIO 2`, `DC: GPIO 15`, `MOSI: 23`, `SCK: 18`, `MISO: 19` | SPI local readout |
+| **Buzzer & Status LED** | Buzzer `+` -> `GPIO 27` (`GND` return); LED `+` -> `GPIO 32` (`330 Ω`) | `1 Hz` / `4 Hz` local fault alerts |
 
 ---
 
@@ -238,7 +250,9 @@ python -m pytest -v
 │   ├── esp32_firmware/          # esp32_firmware.ino, esp32_model_data.h, config.example.h
 │   ├── wokwi/                   # Wokwi ESP32 simulation (diagram.json, sketch.ino, libraries.txt)
 │   ├── wifi_collector.py        # Standalone LAN HTTP collector
-│   └── hardware_wiring.svg      # ESP32 sensor & display wiring schematic
+│   ├── generate_circuit_diagram.py  # Orthogonal circuit schematic generator
+│   ├── circuit_diagram.png & .svg   # Complete ESP32 + INA219 + L298N + sensor schematic
+│   └── hardware_wiring.svg      # Conceptual safety wiring diagram
 ├── data/
 │   ├── ev_battery_test_data.xlsx
 │   ├── ev_battery_dataset.csv
