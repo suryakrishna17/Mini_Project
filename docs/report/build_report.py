@@ -390,6 +390,8 @@ def build_pdf():
         story.append(Paragraph("4.2 Detailed Design", styles["SectionHeading"]))
         for p in DESIGN_PARAS:
             story.append(Paragraph(p, styles["BodyJustify"]))
+        story.append(Image(str(FIG_DIR / "circuit_diagram.png"), width=15.2 * cm, height=9.5 * cm))
+        story.append(Paragraph("Figure 4.2: Hardware Circuit and Wiring Schematic (ESP32, INA219, L298N, Sensors, TFT, Alerts)", styles["FigureCaption"]))
         story.append(PageBreak())
 
         # --- CHAPTER 5 ---

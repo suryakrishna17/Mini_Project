@@ -274,6 +274,7 @@ def build_docx() -> None:
         [
             ["Figure", "Title"],
             ["Figure 4.1", "High-Level Edge-to-Cloud Architecture of EV FaultGuard"],
+            ["Figure 4.2", "Hardware Circuit and Wiring Schematic (ESP32, INA219, L298N, Sensors, TFT, Alerts)"],
             ["Figure 6.1", "Sensor Distributions Across All 6 Dataset Scenarios (n = 240)"],
             ["Figure 6.2", "Model Benchmark Comparison and Random Forest Feature Importances"],
             ["Figure 6.3", "Confusion Matrices for ESP32 Edge Model (iforest_b) and Random Forest"],
@@ -388,6 +389,7 @@ def build_docx() -> None:
     add_sec("4.2 Detailed Design")
     for p in DESIGN_PARAS:
         _add_para(doc, p)
+    _add_figure(doc, FIG_DIR / "circuit_diagram.png", "Figure 4.2: Hardware Circuit and Wiring Schematic (ESP32, INA219, L298N, Sensors, TFT, Alerts)")
     doc.add_page_break()
 
     # CHAPTER 5

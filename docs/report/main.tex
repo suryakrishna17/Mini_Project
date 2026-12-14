@@ -283,6 +283,12 @@ Figure \ref{fig:arch} shows the two-tier edge-to-host pipeline. The ESP32 sample
 
 3) Secret Isolation and C++ Parity: Hardcoded Wi-Fi SSIDs and passwords in the original sketch were moved into a gitignored \texttt{config.h} header loaded via \texttt{\_\_has\_include("config.h")} with a template in \texttt{config.example.h}. During export, \texttt{backend/esp32\_export.py} serializes \texttt{iforest\_b} into 5888 static \texttt{Node} structs and runs \texttt{verify\_exported\_predictor()} to confirm exact agreement between Python float32 tree traversal and scikit-learn.
 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/circuit_diagram.png}
+\caption{Hardware Circuit and Wiring Schematic (ESP32, INA219, L298N, Sensors, TFT, Alerts)}
+\end{figure}
+
 \chapter{Implementation}
 \section{Proposed Methodology}
 The 240-row dataset (stored as \texttt{data/ev\_battery\_dataset.csv} alongside \texttt{ev\_battery\_test\_data.xlsx}) contains 40 samples per class across six scenarios. A stratified 75/25 split allocates 180 rows to training and 60 rows to testing. To prevent dependency failures when \texttt{openpyxl} is absent, \texttt{backend/dataset.py} includes a standard-library XML/ZIP XLSX reader fallback. Isolation Forest models (\texttt{iforest\_a} and \texttt{iforest\_b}) train only on the 30 normal rows in the training split, whereas Random Forest and XGBoost classifiers use all 180 training samples across all six fault categories.

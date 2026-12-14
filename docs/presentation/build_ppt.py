@@ -348,30 +348,19 @@ def build_ppt() -> None:
     # --- SLIDE 11: DETAILED DESIGN ---
     s11 = prs.slides.add_slide(blank)
     _decorate_slide(s11, 11, show_logo=False)
-    _add_title(s11, "Detailed Design", top=0.65, size=25)
-    _add_card(
-        s11, 1.75, 1.60, 3.75, 2.35,
-        "1. Calibrated BMS Thresholds",
-        "Aligned to dataset fault envelopes:\n• Undervoltage <= 2.95 V | Overvoltage >= 4.15 V\n• High Battery Temp >= 45.0 °C\n• Thermal Runaway >= 55.0 °C\n• High Current >= 3.0 A | Hot Ambient >= 35.0 °C",
-        SKY_BLUE_DARK,
-    )
-    _add_card(
-        s11, 5.75, 1.60, 3.75, 2.35,
-        "2. Dynamic Time-Series Safety",
-        "• Rolling 5-min Z-Score (|z| > 3.0)\n• Rapid Thermal Rise dT/dt >= 1.0 °C/min\n• MAD Peer-Cell Outlier (|z| > 3.5 x 3 samples)\n• Resting OLS Self-Discharge (< -0.05 V/hr)",
-        CHARCOAL,
-    )
-    _add_card(
-        s11, 1.75, 4.20, 3.75, 2.40,
-        "3. Bit-Verified C++ Export",
-        "• Serializes 200-tree iforest_b to constexpr Node[]\n• Imputer medians & threshold exported cleanly\n• verify_exported_predictor() checks 100% parity with scikit-learn before flashing",
-        CHARCOAL,
-    )
-    _add_card(
-        s11, 5.75, 4.20, 3.75, 2.40,
-        "4. Security & Telemetry Protocol",
-        "• Wi-Fi credentials isolated in gitignored config.h\n• Accepts 3–5 field CSV & JSON (cell_voltages)\n• FastAPI /api/telemetry/ingest appends esp32_readings.csv for guarded retraining",
-        SKY_BLUE_DARK,
+    _add_title(s11, "Detailed Design & Hardware Schematic", top=0.42, size=23)
+    s11.shapes.add_picture(str(ROOT / "hardware" / "circuit_diagram.png"), Inches(1.68), Inches(1.12), width=Inches(7.70))
+    _add_bullets(
+        s11,
+        [
+            ("Calibrated Limits & Safety", "Cutoffs 2.95 V / 4.15 V, 45 °C / 55 °C, 3.0 A; rolling z-score, dT/dt >= 1 °C/min, MAD cell short, OLS rest decay."),
+            ("Hardware & C++ Parity", "INA219 high-side shunt -> L298N load; Buzzer moved to D27, LED on D32; 5888-node C++ header verified against sklearn."),
+        ],
+        left=1.70,
+        top=6.00,
+        width=7.75,
+        height=1.15,
+        font_size=10.5,
     )
 
     # --- SLIDE 12: HARDWARE AND SOFTWARE REQUIREMENTS ---
