@@ -14,12 +14,19 @@ from report_content import (
     ABSTRACT_PARAS,
     BIBLIOGRAPHY,
     CH1_SECTIONS,
+    CONCLUSION_PARAS,
+    DESIGN_PARAS,
     GUIDE_DESIG,
     GUIDE_NAME,
     HOD_NAME,
     HW_TABLE,
+    IMPL_ALGORITHMS,
+    IMPL_METHODOLOGY,
+    IMPL_TESTING,
+    IMPL_TOOLS,
     LIT_REVIEWS,
     PROJECT_TITLE,
+    RESULTS_PARAS,
     RESULTS_TABLE,
     SW_TABLE,
     TEAM,
@@ -378,116 +385,40 @@ def build_docx() -> None:
     _add_figure(doc, FIG_DIR / "fig1_architecture.png", "Figure 4.1: High-Level Edge-to-Cloud Architecture of EV FaultGuard")
 
     add_sec("4.2 Detailed Design")
-    _add_para(
-        doc,
-        "1) Calibrated Thresholds and Safety Engine (backend/safety_engine.py): Analysis of the 240-sample "
-        "reference dataset revealed that dataset Undervoltage rows span 2.716–2.934 V and Overvoltage rows span "
-        "4.228–4.344 V. Single-cell cutoffs are calibrated to UNDERVOLTAGE_THRESHOLD_V = 2.95 V and "
-        "OVERVOLTAGE_THRESHOLD_V = 4.15 V, alongside HIGH_BATTERY_TEMP_C = 45.0 °C, THERMAL_RUNAWAY_TEMP_C = 55.0 °C, "
-        "HIGH_CURRENT_A = 3.0 A, and HOT_AMBIENT_TEMP_C = 35.0 °C.",
-    )
-    _add_para(
-        doc,
-        "2) Dynamic Time-Series Indicators: The safety engine computes 5-minute rolling voltage and current z-scores "
-        "(|z| > 3.0), thermal rise rate dT/dt >= 1.0 °C/min over 30–60 s, MAD peer-cell z-scores (|z| > 3.5 for 3 "
-        "consecutive samples for Possible_Internal_Short_Circuit), and OLS resting voltage slope over 1 hour of "
-        "near-zero current (|I| <= 0.1 A, temperature spread <= 2.0 °C, slope < -0.05 V/hr for Possible_Self_Discharge).",
-    )
-    _add_para(
-        doc,
-        "3) Credential Isolation & Embedded C++ Parity: Hardcoded Wi-Fi credentials were removed from firmware "
-        "using gitignored config.h (copied from config.example.h). Model B is serialized into flat C++ Node "
-        "structs and verified via verify_exported_predictor() prior to writing esp32_model_data.h.",
-    )
+    for p in DESIGN_PARAS:
+        _add_para(doc, p)
     doc.add_page_break()
 
     # CHAPTER 5
     add_ch("Chapter 5: Implementation")
     add_sec("5.1 Proposed Methodology")
-    _add_para(
-        doc,
-        "The pipeline partitions the 240-row dataset (data/ev_battery_dataset.csv and ev_battery_test_data.xlsx) via "
-        "a stratified 75/25 split (180 training rows, 60 test rows). backend/dataset.py includes a stdlib XML/ZIP "
-        "XLSX reader fallback. Unsupervised Isolation Forests (iforest_a and iforest_b) fit exclusively on the 30 "
-        "normal rows of the training partition, whereas supervised Random Forest and XGBoost classifiers fit on all "
-        "180 training samples across all six classes.",
-    )
+    _add_para(doc, IMPL_METHODOLOGY)
     add_sec("5.2 Algorithm used for Implementation")
-    _add_para(
-        doc,
-        "Isolation Forest (Edge Anomaly Detection): Builds 200 random isolation trees (contamination = 0.05, "
-        "random_state = 42) preceded by a median imputer. Anomalies require shorter average path lengths h(x) to "
-        "isolate, yielding score s(x, n) = 2^(-E[h(x)] / c(n)) compared against the exported threshold.",
-    )
-    _add_para(
-        doc,
-        "Random Forest & XGBoost (Multi-Class Fault Attribution): A 200-tree Random Forest classifier and a "
-        "150-estimator gradient-boosted XGBoost classifier (max_depth = 4, learning_rate = 0.1) map 4 core sensor "
-        "readings to the 6 fault classes and produce calibrated class probabilities in the Live Cockpit.",
-    )
+    for p in IMPL_ALGORITHMS:
+        _add_para(doc, p)
     add_sec("5.3 Tools and Technologies Used")
-    _add_para(
-        doc,
-        "Backend services use Python 3.14, FastAPI, Uvicorn, Pydantic, scikit-learn, XGBoost, Pandas, and Joblib. "
-        "The frontend uses React 19, Vite 6, Tailwind CSS 4, and Lucide SVG icons, compiled into frontend/dist "
-        "and served on http://127.0.0.1:8000 via python run.py. Hardware code targets ESP32 Arduino C++ and Wokwi.",
-    )
+    _add_para(doc, IMPL_TOOLS)
     add_sec("5.4 Testing")
-    _add_para(
-        doc,
-        "Automated verification uses pytest across 16 test cases covering: CSV/XLSX dataset parity and the 20-row "
-        "hardware capture data/battery_readings.csv; calibrated thresholds and dynamic safety indicators; bit-level "
-        "C++ traversal parity against scikit-learn; 3–5 column CSV and JSON serial protocol parsing; and FastAPI "
-        "REST endpoints. All 16 tests pass without errors.",
-    )
+    _add_para(doc, IMPL_TESTING)
     doc.add_page_break()
 
     # CHAPTER 6
     add_ch("Chapter 6: Result and Discussion")
-    _add_para(
-        doc,
-        "The reference dataset contains 240 observations equally distributed across six scenarios (40 each). "
-        "Figure 6.1 illustrates sensor distributions across voltage, current, battery temperature, and ambient "
-        "temperature.",
-    )
+    _add_para(doc, RESULTS_PARAS[0])
     _add_figure(doc, FIG_DIR / "fig2_dataset_distributions.png", "Figure 6.1: Sensor Distributions Across All 6 Dataset Scenarios (n = 240)")
     _add_para(doc, "Table 6.1: Evaluated Model Performance on Held-Out Test Split (n = 60)", bold=True, size=10, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
     _add_styled_table(doc, RESULTS_TABLE)
     _add_figure(doc, FIG_DIR / "fig3_model_comparison.png", "Figure 6.2: Model Benchmark Comparison and Random Forest Feature Importances")
-    _add_para(
-        doc,
-        "Adding ambient temperature to the unsupervised Isolation Forest (iforest_b) increases held-out accuracy "
-        "from 80.0% to 85.0% and F1-score from 0.8636 to 0.9011. Supervised rf_classifier achieves 100.0% 6-class "
-        "accuracy and xgb_classifier achieves 95.0% 6-class accuracy (100.0% binary fault detection). Figure 6.3 "
-        "shows the confusion matrices for iforest_b and rf_classifier.",
-    )
+    _add_para(doc, RESULTS_PARAS[1])
     _add_figure(doc, FIG_DIR / "fig4_confusion_matrices.png", "Figure 6.3: Confusion Matrices for ESP32 Edge Model (iforest_b) and Random Forest")
-    _add_para(
-        doc,
-        "Live ingestion validation using the 20 captured rows in data/battery_readings.csv (15 dataset rows and 5 "
-        "ESP32 serial captures recorded on 30 Nov 2026) confirmed all five serial readings (0.39 V, 0.0 A, "
-        "29.50–29.75 °C, 45.7–47.0% RH) are accurately flagged as Undervoltage anomalies (Figure 6.4).",
-    )
+    _add_para(doc, RESULTS_PARAS[2])
     _add_figure(doc, FIG_DIR / "fig5_hardware_capture.png", "Figure 6.4: Captured Telemetry Stream (data/battery_readings.csv)")
     doc.add_page_break()
 
     # CHAPTER 7
     add_ch("Chapter 7: Conclusion and Future Work")
-    _add_para(
-        doc,
-        "This project delivered an end-to-end Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection "
-        "prototype combining embedded ESP32 inference, dual-paradigm ML, calibrated BMS safety indicators, and a "
-        "React/FastAPI telemetry cockpit. Exporting the 200-tree iforest_b pipeline into verified C++ structures "
-        "enables autonomous microcontroller screening alongside host-side Random Forest (100.0%) and XGBoost (95.0%) "
-        "6-class fault classification.",
-    )
-    _add_para(
-        doc,
-        "Shortcomings and Future Enhancements: (1) Validate thresholds against real multi-cycle lithium-ion aging "
-        "benchmarks such as NASA or CALCE datasets; (2) integrate an analog multiplexer or BMS AFE (e.g., BQ76920) "
-        "for per-cell voltage tapping on physical 2S+ packs; and (3) add Coulomb-counting SoC/SoH estimation and "
-        "MQTT/OTA firmware updates for fleet telemetry.",
-    )
+    for p in CONCLUSION_PARAS:
+        _add_para(doc, p)
     doc.add_page_break()
 
     # BIBLIOGRAPHY

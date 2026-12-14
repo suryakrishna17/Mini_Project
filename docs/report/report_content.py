@@ -1,4 +1,4 @@
-"""Shared structured content for the BMSCE 23CS5PWMIP Mini Project Report (PDF, DOCX, LaTeX)."""
+"""Shared original engineering prose for the BMSCE 23CS5PWMIP Mini Project Report."""
 
 from __future__ import annotations
 
@@ -15,38 +15,36 @@ HOD_NAME = "Dr. Kavitha Sooda"
 
 ABSTRACT_PARAS = [
     (
-        "The rapid global transition toward electric vehicles (EVs) places unprecedented reliability "
-        "demands on lithium-ion battery packs, where electrical and thermal faults—such as overvoltage, "
-        "deep undervoltage, excessive discharge current, elevated cell temperature, internal short circuits, "
-        "and accelerated self-discharge—can degrade capacity or trigger thermal runaway. Conventional "
-        "single-threshold battery management checks often fail to capture multivariate correlations or "
-        "subtle temporal drift, while purely cloud-dependent monitoring introduces latency and connectivity fragility."
+        "Electric vehicle (EV) battery packs operate across wide load and ambient temperature swings where "
+        "overcharging, deep discharge, excessive current draw, overheating, internal cell shorts, and rapid "
+        "self-discharge can permanently damage lithium-ion cells. Simple fixed limit checks often miss faults "
+        "that depend on more than one variable at once, such as distinguishing external heat from internal cell "
+        "heating. At the same time, sending every sensor sample to a remote server for classification introduces "
+        "network delay and leaves the pack unprotected when connectivity drops."
     ),
     (
-        "This project presents an Edge-Based Electric Vehicle Battery Monitoring and Anomaly Detection "
-        "platform (EV FaultGuard) designed for low-cost embedded edge hardware paired with a full-stack "
-        "diagnostic cockpit. On the edge node, an ESP32 microcontroller samples pack voltage and load "
-        "current via an INA219 sensor, battery surface temperature via a DS18B20 1-Wire probe, and ambient "
-        "temperature and relative humidity via a DHT22 sensor, rendering local status on an ILI9341 TFT "
-        "display with buzzer and LED warnings."
+        "This project implements an edge-to-host battery monitoring prototype using an ESP32 microcontroller "
+        "paired with a FastAPI and React diagnostic interface. On the hardware node, an INA219 sensor measures "
+        "2S pack voltage and load current, a DS18B20 probe tracks cell surface temperature, and a DHT22 sensor "
+        "records ambient air temperature and relative humidity. Sensor values and local fault warnings appear "
+        "directly on an attached ILI9341 TFT display alongside a status LED and piezo buzzer."
     ),
     (
-        "To combine edge autonomy with rich fault explainability, a dual-paradigm machine learning pipeline "
-        "is trained on a 240-sample reference dataset spanning six operating scenarios (Normal, High Battery "
-        "Temperature, Overvoltage, Undervoltage, High Current, and Hot Environment). An unsupervised 5-feature "
-        "Isolation Forest (iforest_b, 200 trees) trained exclusively on normal baseline readings achieves "
-        "85.0% binary accuracy and 0.9011 F1-score, and is serialized into a zero-dependency C++ header "
-        "(esp32_model_data.h) verified for bit-level decision parity with scikit-learn."
+        "Machine learning models were trained on a 240-row reference dataset covering Normal operation and five "
+        "fault scenarios (High Battery Temperature, Overvoltage, Undervoltage, High Current, and Hot Environment). "
+        "Because field hardware nodes do not always have labeled fault examples, a 200-tree Isolation Forest "
+        "(iforest_b) was fitted solely on normal training rows and exported into a static C++ header "
+        "(esp32_model_data.h, 5888 tree nodes, anomaly threshold 0.55356). On the held-out 60-row test set, "
+        "iforest_b reached 85.0% accuracy and a 0.9011 F1-score while maintaining exact prediction parity with "
+        "the Python pipeline."
     ),
     (
-        "On the host FastAPI server and React 19 telemetry cockpit, supervised multi-class classifiers—Random "
-        "Forest (100.0% 6-class accuracy) and XGBoost (95.0% 6-class accuracy)—identify specific fault "
-        "categories alongside calibrated time-series safety indicators including rolling z-scores, thermal "
-        "rise rate (dT/dt), MAD peer-cell outlier persistence, and resting OLS self-discharge slope estimation. "
-        "Live ESP32 telemetry captured over Wi-Fi or USB serial—demonstrated using 20 real hardware and log "
-        "samples in battery_readings.csv—supports guarded unsupervised retraining to adapt edge baselines "
-        "over time. Automated verification across 16 pytest test cases confirms end-to-end correctness across "
-        "dataset loading, ML inference, C++ export parity, safety rules, and REST APIs."
+        "On the host workstation, supervised Random Forest (100.0% six-class accuracy) and XGBoost (95.0% "
+        "six-class accuracy) models classify specific fault categories alongside time-series safety checks for "
+        "rolling z-score jumps, temperature rise rate (dT/dt), peer-cell deviation, and resting voltage decay. "
+        "Telemetry arriving over USB serial or Wi-Fi, including 20 logged hardware and preview samples in "
+        "battery_readings.csv, can be reviewed and used for unsupervised edge retraining. Sixteen automated "
+        "pytest checks verify data loading, safety rules, C++ parity, serial parsing, and API responses."
     ),
 ]
 
@@ -55,20 +53,18 @@ CH1_SECTIONS = [
         "1.1 Background",
         [
             (
-                "The rapid transition from internal combustion vehicles to electric vehicles (EVs) relies heavily on "
-                "lithium-ion battery packs operating safely across diverse thermal and electrical load profiles. "
-                "Abnormal events such as overvoltage during charging, deep undervoltage under load, excessive discharge "
-                "current, elevated cell temperature, and ambient heat stress accelerate degradation and can initiate "
-                "hazardous thermal runaway [1], [8]. While laboratory Battery Management Systems (BMS) monitor basic "
-                "limits, low-cost on-vehicle edge systems that combine sensor fusion, machine learning anomaly detection, "
-                "and real-time visualization remain limited."
+                "As electric two-wheelers and passenger EVs replace combustion vehicles, battery safety remains a "
+                "primary engineering concern. Lithium-ion cells must stay within strict voltage, current, and "
+                "thermal limits during charging and discharge. Operating above upper voltage limits, discharging "
+                "below cutoff, drawing high transient currents, or running under elevated temperatures accelerates "
+                "capacity fade and increases the risk of thermal runaway [1], [8]."
             ),
             (
-                "To address this gap, this project implements an edge-to-cloud battery monitoring and fault diagnosis "
-                "platform centered on an ESP32 microcontroller and a FastAPI + React web cockpit. An unsupervised "
-                "Isolation Forest trained on normal operating baselines executes directly on the ESP32 in C++ without "
-                "cloud dependency, while supervised Random Forest and XGBoost classifiers on the host workstation "
-                "provide multi-class fault attribution alongside time-series safety heuristics."
+                "Commercial Battery Management Systems (BMS) monitor basic voltage and temperature thresholds, "
+                "yet low-cost educational and prototype EV setups rarely combine local microcontroller anomaly "
+                "detection with environmental sensing and web-based fault analytics. In this work, an ESP32 node "
+                "runs an exported Isolation Forest locally in C++ every two seconds while forwarding readings to "
+                "a FastAPI server for six-class fault classification and time-series trend inspection."
             ),
         ],
     ),
@@ -76,11 +72,10 @@ CH1_SECTIONS = [
         "1.2 Motivation",
         [
             (
-                "Early detection of battery faults protects passengers, prevents irreversible pack damage, and reduces "
-                "maintenance costs for EV owners and fleet operators. Furthermore, incorporating both battery-internal "
-                "measurements (voltage, current, cell surface temperature) and external environmental context (ambient "
-                "temperature and relative humidity) enables models to distinguish true internal faults from harsh "
-                "operating environments."
+                "Detecting abnormal battery behaviour early protects riders, avoids expensive pack replacements, "
+                "and helps technicians pinpoint whether a temperature spike comes from an internal cell fault or "
+                "hot surrounding air. Pairing battery sensors with ambient temperature and humidity readings lets "
+                "the anomaly detector separate environmental heat stress from cell-level thermal issues."
             ),
         ],
     ),
@@ -88,12 +83,11 @@ CH1_SECTIONS = [
         "1.3 Scope of the Project",
         [
             (
-                "The scope covers end-to-end telemetry acquisition, dual-paradigm machine learning, embedded C++ export, "
-                "and interactive fault visualization: (1) ESP32 hardware firmware interfacing INA219, DS18B20, DHT22, "
-                "ILI9341 TFT, buzzer, and status LED, plus a Wokwi virtual simulation; (2) offline training and "
-                "comparison of Isolation Forest (3-feature and 5-feature), Random Forest, and XGBoost models on 240 "
-                "labeled reference samples; (3) bit-verified C++ header serialization for standalone ESP32 inference; "
-                "and (4) Wi-Fi/USB serial telemetry ingestion with guarded unsupervised retraining."
+                "The system covers four practical parts: (1) ESP32 firmware reading INA219, DS18B20, and DHT22 sensors "
+                "with local TFT, buzzer, and LED alerts, plus a Wokwi virtual simulation for hardware-free demos; "
+                "(2) offline training and comparison of Isolation Forest (3-feature and 5-feature), Random Forest, "
+                "and XGBoost models on 240 labeled observations; (3) static C++ header generation verified against "
+                "scikit-learn; and (4) USB serial and Wi-Fi telemetry collection with user-confirmed retraining."
             ),
         ],
     ),
@@ -101,12 +95,11 @@ CH1_SECTIONS = [
         "1.4 Problem Statement",
         [
             (
-                "Conventional low-cost battery monitors rely on static single-variable thresholds that cannot capture "
-                "multivariate fault patterns or temporal drift, whereas cloud-only deep learning pipelines require "
-                "high bandwidth and fail during connectivity outages. There is a clear need for an interpretable, "
-                "edge-capable EV battery monitoring prototype that runs lightweight anomaly detection locally on an "
-                "ESP32 while providing multi-class fault diagnosis, time-series safety indicators, and live baseline "
-                "retraining on a companion diagnostic dashboard."
+                "Fixed single-sensor thresholds cannot spot combined electrical-thermal anomalies or slow resting "
+                "voltage drift, whereas cloud-only neural networks depend on uninterrupted internet access and add "
+                "round-trip delay. The objective is to build an edge-capable EV battery monitor that screens "
+                "readings locally on an ESP32 without network reliance while giving engineers multi-class fault "
+                "labels, safety alerts, and live retraining tools on a companion web application."
             ),
         ],
     ),
@@ -114,33 +107,32 @@ CH1_SECTIONS = [
         "1.5 SDG Justification",
         [
             (
-                "This project aligns directly with United Nations Sustainable Development Goal 7 (SDG 7): Affordable "
-                "and Clean Energy — Target 7.3 (Improve energy efficiency). By continuously monitoring lithium-ion "
-                "battery health, detecting early electrical/thermal anomalies, and enabling timely intervention before "
-                "catastrophic cell failure, the system extends battery pack lifespan, reduces premature lithium-ion "
-                "waste, and promotes safer, more reliable adoption of clean electric mobility."
+                "This work supports United Nations Sustainable Development Goal 7 (Affordable and Clean Energy), "
+                "specifically Target 7.3 on energy efficiency. Continuous battery health monitoring and early fault "
+                "detection prevent premature lithium-ion pack degradation, cut battery e-waste, and improve the "
+                "day-to-day safety of electric mobility."
             ),
         ],
     ),
 ]
 
 LIT_REVIEWS = [
-    "[1] Li et al. (2024) proposed an efficient EV battery fault monitoring framework advancing from detection to quantitative severity estimation. Combining correlation-based feature selection, RNN-LSTM-BNN probabilistic thresholds, and DBSCAN unsupervised clustering, they achieved a 42.69% reduction in voltage RMSE and F1-scores exceeding 0.96 across self-discharge and internal short-circuit events.",
-    "[2] Li et al. (2025) introduced a feature-engineering-driven multi-scale voltage anomaly detection approach for real-world EV lithium-ion packs. Using dimensionless indicators, Laplacian score selection, and adaptive DBSCAN, the framework reached 96.95% fault detection accuracy with a 3.2% false-positive rate and 97.18% AUC.",
-    "[3] Yu et al. (2025) addressed scarce labeled fault data by applying unsupervised learning over time-domain, frequency-domain, and internal-resistance features extracted from real-world EV streams, demonstrating early thermal runaway warning more than seven days ahead of failure.",
-    "[4] Sepasiahooyi and Abdollahi (2024) studied battery aging effects on fault diagnosis across cells aged up to seven years, deploying adaptive observers to isolate 0.05 V and 0.1 V voltage-sensor bias faults despite changing capacity and internal resistance.",
-    "[5] Sujit et al. (2025) designed an IoT and blockchain-enabled BMS using LightGBM for demand prediction and optimization algorithms for charging control, reporting 96.52% accuracy, 97.93% precision, and 96.11% recall while noting edge compute migration as future work.",
-    "[6] Sun et al. (2023) developed a Gated Recurrent Unit Variational Autoencoder (GRU-VAE) over sliding multivariate time-series windows for power battery anomaly detection, achieving 11/11 recall and 11/13 precision on real pack telemetry.",
-    "[7] Jia et al. (2025) presented a multidimensional capacity degradation anomaly detection framework using stacking models and mileage-time degradation rates (RoCD) on real-world EV data, achieving a 2.34% capacity prediction error.",
-    "[8] Li et al. (2025) published a comprehensive survey of lithium-ion anomaly detection methods across knowledge-based, model-based, statistical, and machine learning paradigms, highlighting cloud-edge collaboration and limited-label learning as key open challenges.",
-    "[9] Tang et al. (2025) developed a cloud-based anomaly localization and classification architecture over discharge voltage features validated across 25 real electric vehicles, achieving over 98% detection accuracy across high-, medium-, and low-risk fault tiers.",
-    "[10] Zhao et al. (2024) combined CNN-GRU hybrid neural networks with multi-threshold residuals for electric scooter batteries, issuing overvoltage warnings 630 seconds and undervoltage warnings 860 seconds earlier than conventional BMS alarms.",
-    "[11] Nisha et al. (2025) demonstrated a TinyML neural health monitor exported as a C header to an ESP32 coupled with INA219 and DS18B20 sensors, achieving 0.0854 MAE within a compact 17.7 KB footprint (31% flash, 10% SRAM).",
-    "[12] Crocioni et al. (2020) benchmarked quantized CNN, LSTM, and GRU architectures on STM32 microcontrollers for State-of-Health estimation, showing that 8-bit quantization halves memory and weight footprints with minimal RMSE degradation.",
-    "[13] Weng et al. (2024) applied temporal convolutional networks (TCN) with 8-bit quantization on Arduino Nano 33 BLE Sense devices, compressing model memory by 21x to 39x and achieving approximately 5 ms on-device inference latency.",
-    "[14] Gozuoglu and Elhattab (2026) introduced a multi-tier edge computing pipeline where an ESP32 senses voltage, current, and temperature using lightweight TinyML trees alongside rule-based causal reasoning, cutting inference latency to 0.2 s versus 0.8–1.2 s for cloud round-trips while achieving 94.8% accuracy.",
-    "[15] Avinash and Rammohan (2024) proposed Level-Shift Anomaly Detection validated against MATLAB/Simulink and live temperature sensors, demonstrating superior internal short-circuit threshold sensitivity compared to Elliptical Envelope and baseline Isolation Forest.",
-    "[16] Liao et al. (2025) introduced SL-DSVDD, a scale-learning deep support vector data description network for EV anomaly detection, achieving 0.997–1.000 AUC and outperforming DevNet by 0.0863 AUC.",
+    "[1] Li et al. (2024) studied fault severity estimation in EV packs rather than binary fault flags alone. Using correlation feature selection, probabilistic RNN-LSTM-BNN bounds, and DBSCAN clustering, their pipeline cut voltage RMSE by 42.69% and achieved F1-scores above 0.96 on internal short-circuit and self-discharge cases.",
+    "[2] Li et al. (2025) built a multi-scale voltage anomaly detector for on-road EV packs. By ranking dimensionless indicators with Laplacian scores and clustering via adaptive DBSCAN, they reported 96.95% detection accuracy, a 3.2% false-alarm rate, and 97.18% AUC.",
+    "[3] Yu et al. (2025) focused on scarce labeled field data by training unsupervised models on time-domain, frequency-domain, and resistance features from EV telemetry. Their method raised thermal runaway warnings more than seven days prior to failure.",
+    "[4] Sepasiahooyi and Abdollahi (2024) examined how cell aging shifts internal resistance and capacity over seven years of use. Using adaptive observers, their detector isolated 0.05 V and 0.1 V voltage-sensor bias faults despite age-related parameter drift.",
+    "[5] Sujit et al. (2025) combined LightGBM demand forecasting, charging optimization, and blockchain transaction logging in an IoT BMS, reporting 96.52% accuracy, 97.93% precision, and 96.11% recall while identifying edge migration as future work.",
+    "[6] Sun et al. (2023) fed normalized sliding multivariate windows into a Gated Recurrent Unit Variational Autoencoder (GRU-VAE) to score battery pack anomalies, achieving 11/11 recall and 11/13 precision on vehicle pack data.",
+    "[7] Jia et al. (2025) tracked abnormal capacity fade across real EV mileage and calendar time using stacked estimators and rate-of-capacity-degradation metrics, keeping capacity prediction error to 2.34%.",
+    "[8] Li et al. (2025) reviewed knowledge-based, model-based, statistical, and machine learning battery anomaly techniques, noting limited fault labels and cloud-edge partitioning as major practical bottlenecks.",
+    "[9] Tang et al. (2025) grouped EV discharge voltage curves into high-, medium-, and low-risk tiers in a cloud pipeline validated across 25 vehicles, achieving over 98% fault classification accuracy.",
+    "[10] Zhao et al. (2024) paired a hybrid CNN-GRU predictor with multi-threshold residual checks for electric scooter packs, triggering overvoltage and undervoltage warnings 630 s and 860 s earlier than standard BMS limits.",
+    "[11] Nisha et al. (2025) exported a compact neural network as a C header onto an ESP32 wired to INA219 and DS18B20 sensors, obtaining 0.0854 test MAE within 17.7 KB (31% flash and 10% SRAM).",
+    "[12] Crocioni et al. (2020) compared quantized CNN, LSTM, and GRU architectures on STM32 microcontrollers for State-of-Health estimation, confirming that 8-bit quantization halves weight and RAM usage with minor RMSE loss.",
+    "[13] Weng et al. (2024) deployed 8-bit quantized temporal convolutional networks (TCN) on an Arduino Nano 33 BLE Sense, shrinking memory size by 21x to 39x with roughly 5 ms per inference.",
+    "[14] Gozuoglu and Elhattab (2026) separated sensing and causal reasoning across an ESP32 and a local host tier, cutting inference delay from 0.8–1.2 s (cloud) down to 0.2 s while maintaining 94.8% accuracy.",
+    "[15] Avinash and Rammohan (2024) validated a Level-Shift Anomaly Detection algorithm against MATLAB/Simulink models and physical temperature measurements, showing stronger sensitivity near fault thresholds than Elliptical Envelope and basic Isolation Forest.",
+    "[16] Liao et al. (2025) proposed a scale-learning deep support vector data description model (SL-DSVDD) for EV anomaly scoring, reaching 0.997–1.000 AUC and exceeding DevNet by 0.0863 AUC.",
 ]
 
 SW_TABLE = [
@@ -148,19 +140,19 @@ SW_TABLE = [
     ["Runtime & Language", "Python 3.14, Node.js v22", "Backend ML/API execution and frontend build tooling"],
     ["Backend Framework", "FastAPI, Uvicorn, Pydantic", "REST inference API, Wi-Fi CSV ingestion, SPA serving"],
     ["ML & Data Processing", "scikit-learn 1.9, XGBoost 3.3, Pandas, NumPy, Joblib", "Isolation Forest, Random Forest, XGBoost, stdlib XLSX fallback"],
-    ["Frontend Cockpit", "React 19, Vite 6, Tailwind CSS 4, Lucide Icons", "OLED-dark dashboard, Virtual TFT, SVG trend charts, Model Arena"],
+    ["Frontend Cockpit", "React 19, Vite 6, Tailwind CSS 4, Lucide Icons", "Dashboard UI, Virtual TFT, SVG charts, Model Arena"],
     ["Embedded & Sim", "Arduino IDE / ESP32 Core, Wokwi Simulator", "On-device C++ inference and virtual potentiometer demo"],
     ["Verification", "Pytest 9.1, FastAPI TestClient", "Automated unit, parity, safety, and integration tests"],
 ]
 
 HW_TABLE = [
     ["Component", "Interface / GPIO Pins", "Functional Role"],
-    ["ESP32 DevKit v1", "Wi-Fi STA, USB UART (115200 baud)", "200-tree Isolation Forest edge inference & HTTP/Serial telemetry"],
+    ["ESP32 DevKit v1", "Wi-Fi STA, USB UART (115200 baud)", "200-tree Isolation Forest inference and HTTP/Serial telemetry"],
     ["INA219 Sensor", "I2C (SDA: GPIO 21, SCL: GPIO 22)", "Measures 2S pack bus voltage (divided by 2) and load current"],
     ["DS18B20 Probe", "1-Wire (GPIO 4, 4.7 kΩ pull-up)", "Battery cell surface temperature monitoring (°C)"],
     ["DHT22 Sensor", "Digital (GPIO 13, 10 kΩ pull-up)", "Ambient temperature (°C) and relative humidity (%)"],
-    ["ILI9341 TFT Display", "SPI (SCK 18, MISO 19, MOSI 23, CS 5, DC 15, RST 2)", "Local dashboard displaying pack/cell voltage, current, temps, status"],
-    ["Buzzer & Status LED", "GPIO 27 (PWM tone), GPIO 32 (LED)", "1 Hz (700 Hz) slow alert & 4 Hz (2400 Hz) fast emergency alert"],
+    ["ILI9341 TFT Display", "SPI (SCK 18, MISO 19, MOSI 23, CS 5, DC 15, RST 2)", "Local readout of pack/cell voltage, current, temps, and status"],
+    ["Buzzer & Status LED", "GPIO 27 (PWM tone), GPIO 32 (LED)", "1 Hz (700 Hz) slow alert and 4 Hz (2400 Hz) fast emergency alert"],
 ]
 
 RESULTS_TABLE = [
@@ -169,6 +161,104 @@ RESULTS_TABLE = [
     ["iforest_b (ESP32)", "Unsupervised", "V, I, T_bat, T_amb, RH", "85.0%", "0.9011", "—"],
     ["rf_classifier", "Supervised", "V, I, T_bat, T_amb", "100.0%", "1.0000", "100.0%"],
     ["xgb_classifier", "Supervised", "V, I, T_bat, T_amb", "100.0%", "1.0000", "95.0%"],
+]
+
+DESIGN_PARAS = [
+    (
+        "1) Threshold Calibration (backend/safety_engine.py): Inspection of the 240-row dataset showed that "
+        "Undervoltage samples fall between 2.716 V and 2.934 V (mean 2.840 V), while Overvoltage samples fall "
+        "between 4.228 V and 4.344 V (mean 4.279 V). Earlier prototype firmware used a 2.0 V undervoltage cutoff, "
+        "which missed all 40 Undervoltage rows in the dataset. Updating UNDERVOLTAGE_THRESHOLD_V to 2.95 V and "
+        "OVERVOLTAGE_THRESHOLD_V to 4.15 V aligns hardware and software alerts with Li-ion cell limits. Thermal "
+        "and current limits are set to 45.0 °C (high battery temp), 55.0 °C (thermal runaway), 3.0 A (high current), "
+        "and 35.0 °C (hot ambient)."
+    ),
+    (
+        "2) Time-Series Safety Checks: Single-row limits are paired with four temporal indicators: (a) rolling "
+        "5-minute voltage and current z-scores across the last 5 samples (flagging |z| > 3.0); (b) battery surface "
+        "temperature rise rate dT/dt >= 1.0 °C/min over 30 to 60 seconds; (c) MAD peer-cell outlier persistence "
+        "(|z| > 3.5 for 3 consecutive readings) for Possible_Internal_Short_Circuit when cell_voltages JSON arrays "
+        "are supplied; and (d) ordinary least squares resting voltage slope over 1 hour of low current "
+        "(|I| <= 0.1 A, temperature spread <= 2.0 °C), flagging decay steeper than -0.05 V/hr as Possible_Self_Discharge."
+    ),
+    (
+        "3) Secret Isolation and C++ Parity: Hardcoded Wi-Fi SSIDs and passwords in the original sketch were moved "
+        "into a gitignored config.h header loaded via __has_include(\"config.h\") with a template in config.example.h. "
+        "During export, backend/esp32_export.py serializes iforest_b into 5888 static Node structs and runs "
+        "verify_exported_predictor() to confirm exact agreement between Python float32 tree traversal and scikit-learn."
+    ),
+]
+
+IMPL_METHODOLOGY = (
+    "The 240-row dataset (stored as data/ev_battery_dataset.csv alongside the source ev_battery_test_data.xlsx) "
+    "contains 40 samples per class across six scenarios. A stratified 75/25 split allocates 180 rows to training "
+    "and 60 rows to testing. To prevent dependency failures when openpyxl is absent, backend/dataset.py includes "
+    "a standard-library XML/ZIP XLSX reader fallback. Isolation Forest models (iforest_a and iforest_b) train only "
+    "on the 30 normal rows in the training split, whereas Random Forest and XGBoost classifiers use all 180 "
+    "training samples across all six fault categories."
+)
+
+IMPL_ALGORITHMS = [
+    (
+        "Isolation Forest (iforest_a, iforest_b): Fits 200 isolation trees (contamination = 0.05, random_state = 42) "
+        "after median imputation. Readings that separate near tree roots yield short average path lengths h(x) and "
+        "anomaly scores s(x, n) = 2^(-E[h(x)] / c(n)) above the exported threshold (0.55356 for iforest_b)."
+    ),
+    (
+        "Random Forest and XGBoost (rf_classifier, xgb_classifier): A 200-tree Random Forest and a 150-estimator "
+        "XGBoost model (max_depth = 4, learning_rate = 0.1) run on the host server over four core features "
+        "(voltage_V, current_A, battery_temp_C, ambient_temp_C) to output specific fault labels and class probabilities."
+    ),
+]
+
+IMPL_TOOLS = (
+    "The backend runs on Python 3.14 with FastAPI, Uvicorn, Pydantic, scikit-learn, XGBoost, Pandas, and Joblib. "
+    "The web interface uses React 19, Vite 6, Tailwind CSS 4, and Lucide icons compiled into frontend/dist and "
+    "served from FastAPI at http://127.0.0.1:8000 via python run.py. Edge code targets ESP32 Arduino C++ and Wokwi."
+)
+
+IMPL_TESTING = (
+    "Sixteen pytest cases validate the codebase: CSV/XLSX dataset consistency and loading of the 20-row capture "
+    "data/battery_readings.csv (tests/test_dataset_and_ml.py); calibrated thresholds, rapid thermal rise, MAD "
+    "peer-cell outliers, and OLS rest decay (tests/test_safety_engine.py); bit-level C++ parity across 44 vectors "
+    "including NaN imputation (tests/test_esp32_export.py); CSV/JSON serial parsing (tests/test_serial_protocol.py); "
+    "and FastAPI endpoints with CSV export (tests/test_api.py)."
+)
+
+RESULTS_PARAS = [
+    (
+        "Figure 6.1 summarizes the 240-row dataset across all six operating states. Normal cells stay tightly grouped "
+        "around 3.752 V (std 0.048 V) and 28.92 °C, whereas High_Battery_Temperature averages 48.95 °C under moderate "
+        "ambient air (mean 31.92 °C) and Hot_Environment shows high ambient heat (39.35–43.91 °C) pushing battery "
+        "temperature to 32.89–43.04 °C."
+    ),
+    (
+        "On the 60-row held-out test set (Table 6.1 and Figure 6.2), adding ambient temperature to Isolation Forest "
+        "(iforest_b) raised accuracy from 80.0% to 85.0% and F1-score from 0.8636 to 0.9011, with zero false alarms "
+        "on normal test samples (Figure 6.3). Supervised rf_classifier achieved 100.0% six-class accuracy, and "
+        "xgb_classifier reached 95.0% six-class accuracy (100.0% binary fault detection)."
+    ),
+    (
+        "Live ingestion was verified against 20 logged rows in data/battery_readings.csv (15 dataset preview entries "
+        "plus 5 ESP32 serial readings recorded on 30 Nov 2026, plotted in Figure 6.4). All five serial samples "
+        "(0.39 V, 0.0 A, 29.50–29.75 °C, 45.7–47.0% RH) triggered Undervoltage alerts as expected."
+    ),
+]
+
+CONCLUSION_PARAS = [
+    (
+        "This project built a working edge-to-host EV battery monitoring prototype combining local ESP32 Isolation "
+        "Forest screening (85.0% accuracy, 0.9011 F1, 5888 static C++ nodes) with host Random Forest (100.0% six-class "
+        "accuracy) and XGBoost (95.0% six-class accuracy) diagnosis, calibrated time-series safety alerts, and a "
+        "React/FastAPI dashboard."
+    ),
+    (
+        "Known Limits and Next Steps: First, the 240-row training workbook is synthetic data for software testing; "
+        "re-benchmarking on public multi-cycle aging datasets such as NASA or CALCE will strengthen real-cell tuning. "
+        "Second, the INA219 hardware setup reads 2S pack voltage divided by two rather than per-cell taps; adding an "
+        "analog multiplexer or dedicated BMS front-end IC (such as BQ76920) will enable live per-cell short detection. "
+        "Third, adding Coulomb-counting State-of-Charge tracking and MQTT telemetry will support multi-pack monitoring."
+    ),
 ]
 
 BIBLIOGRAPHY = [
