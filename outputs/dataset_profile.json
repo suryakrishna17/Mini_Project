@@ -1,0 +1,199 @@
+{
+  "total_rows": 240,
+  "normal_rows": 40,
+  "fault_rows": 200,
+  "columns": [
+    "sample_id",
+    "timestamp",
+    "voltage_V",
+    "current_A",
+    "battery_temp_C",
+    "ambient_temp_C",
+    "scenario",
+    "fault_label",
+    "fault_type",
+    "humidity_percent"
+  ],
+  "scenarios": {
+    "Normal": {
+      "count": 40,
+      "fault_label": 0,
+      "features": {
+        "voltage_V": {
+          "min": 3.666,
+          "max": 3.857,
+          "mean": 3.752,
+          "std": 0.048
+        },
+        "current_A": {
+          "min": 0.1,
+          "max": 1.545,
+          "mean": 0.737,
+          "std": 0.296
+        },
+        "battery_temp_C": {
+          "min": 25.97,
+          "max": 32.47,
+          "mean": 28.918,
+          "std": 1.663
+        },
+        "ambient_temp_C": {
+          "min": 21.11,
+          "max": 27.99,
+          "mean": 24.386,
+          "std": 1.692
+        }
+      }
+    },
+    "High_Battery_Temperature": {
+      "count": 40,
+      "fault_label": 1,
+      "features": {
+        "voltage_V": {
+          "min": 3.57,
+          "max": 3.923,
+          "mean": 3.724,
+          "std": 0.071
+        },
+        "current_A": {
+          "min": 0.298,
+          "max": 1.981,
+          "mean": 1.077,
+          "std": 0.345
+        },
+        "battery_temp_C": {
+          "min": 46.62,
+          "max": 51.39,
+          "mean": 48.946,
+          "std": 1.225
+        },
+        "ambient_temp_C": {
+          "min": 26.87,
+          "max": 35.75,
+          "mean": 31.92,
+          "std": 2.033
+        }
+      }
+    },
+    "Overvoltage": {
+      "count": 40,
+      "fault_label": 1,
+      "features": {
+        "voltage_V": {
+          "min": 4.228,
+          "max": 4.344,
+          "mean": 4.279,
+          "std": 0.026
+        },
+        "current_A": {
+          "min": 0.1,
+          "max": 1.634,
+          "mean": 0.801,
+          "std": 0.36
+        },
+        "battery_temp_C": {
+          "min": 24.36,
+          "max": 34.57,
+          "mean": 30.174,
+          "std": 2.1
+        },
+        "ambient_temp_C": {
+          "min": 20.17,
+          "max": 30.2,
+          "mean": 24.498,
+          "std": 2.072
+        }
+      }
+    },
+    "Undervoltage": {
+      "count": 40,
+      "fault_label": 1,
+      "features": {
+        "voltage_V": {
+          "min": 2.716,
+          "max": 2.934,
+          "mean": 2.84,
+          "std": 0.052
+        },
+        "current_A": {
+          "min": 0.238,
+          "max": 1.543,
+          "mean": 0.902,
+          "std": 0.305
+        },
+        "battery_temp_C": {
+          "min": 23.05,
+          "max": 32.51,
+          "mean": 28.059,
+          "std": 2.32
+        },
+        "ambient_temp_C": {
+          "min": 20.08,
+          "max": 28.12,
+          "mean": 24.017,
+          "std": 1.838
+        }
+      }
+    },
+    "High_Current": {
+      "count": 40,
+      "fault_label": 1,
+      "features": {
+        "voltage_V": {
+          "min": 3.37,
+          "max": 3.711,
+          "mean": 3.54,
+          "std": 0.08
+        },
+        "current_A": {
+          "min": 3.988,
+          "max": 5.371,
+          "mean": 4.9,
+          "std": 0.276
+        },
+        "battery_temp_C": {
+          "min": 30.63,
+          "max": 40.18,
+          "mean": 34.723,
+          "std": 2.137
+        },
+        "ambient_temp_C": {
+          "min": 22.14,
+          "max": 30.95,
+          "mean": 28.144,
+          "std": 1.888
+        }
+      }
+    },
+    "Hot_Environment": {
+      "count": 40,
+      "fault_label": 1,
+      "features": {
+        "voltage_V": {
+          "min": 3.531,
+          "max": 3.817,
+          "mean": 3.689,
+          "std": 0.077
+        },
+        "current_A": {
+          "min": 0.24,
+          "max": 1.701,
+          "mean": 1.035,
+          "std": 0.348
+        },
+        "battery_temp_C": {
+          "min": 32.89,
+          "max": 43.04,
+          "mean": 38.48,
+          "std": 2.141
+        },
+        "ambient_temp_C": {
+          "min": 39.35,
+          "max": 43.91,
+          "mean": 41.927,
+          "std": 1.096
+        }
+      }
+    }
+  }
+}

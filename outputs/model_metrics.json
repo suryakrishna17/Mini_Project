@@ -1,0 +1,265 @@
+{
+  "dataset": {
+    "total_rows": 240,
+    "normal_rows": 40,
+    "fault_rows": 200,
+    "train_rows": 180,
+    "test_rows": 60
+  },
+  "contamination": 0.05,
+  "esp32_header": "hardware\\esp32_firmware\\esp32_model_data.h",
+  "comparison": [
+    {
+      "accuracy": 0.8,
+      "precision": 1.0,
+      "recall": 0.76,
+      "f1_score": 0.8636,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          38
+        ]
+      ],
+      "model": "iforest_a",
+      "paradigm": "Unsupervised Anomaly Detection",
+      "algorithm": "Isolation Forest",
+      "features": [
+        "voltage_V",
+        "current_A",
+        "battery_temp_C"
+      ],
+      "training_samples": 30,
+      "test_samples": 60,
+      "contamination": 0.05,
+      "multiclass_accuracy": null,
+      "macro_f1": null,
+      "edge_exported": false
+    },
+    {
+      "accuracy": 0.85,
+      "precision": 1.0,
+      "recall": 0.82,
+      "f1_score": 0.9011,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          9,
+          41
+        ]
+      ],
+      "model": "iforest_b",
+      "paradigm": "Unsupervised Anomaly Detection",
+      "algorithm": "Isolation Forest",
+      "features": [
+        "voltage_V",
+        "current_A",
+        "battery_temp_C",
+        "ambient_temp_C",
+        "humidity_percent"
+      ],
+      "training_samples": 30,
+      "test_samples": 60,
+      "contamination": 0.05,
+      "multiclass_accuracy": null,
+      "macro_f1": null,
+      "edge_exported": true
+    },
+    {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "model": "rf_classifier",
+      "paradigm": "Supervised Multi-Class Fault Diagnosis",
+      "algorithm": "Random Forest Classifier",
+      "features": [
+        "voltage_V",
+        "current_A",
+        "battery_temp_C",
+        "ambient_temp_C"
+      ],
+      "training_samples": 180,
+      "test_samples": 60,
+      "contamination": null,
+      "multiclass_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "class_labels": [
+        "High_Battery_Temperature",
+        "High_Current",
+        "Hot_Environment",
+        "None",
+        "Overvoltage",
+        "Undervoltage"
+      ],
+      "multiclass_confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "feature_importances": {
+        "voltage_V": 0.377,
+        "current_A": 0.1856,
+        "battery_temp_C": 0.2511,
+        "ambient_temp_C": 0.1863
+      },
+      "edge_exported": false
+    },
+    {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "model": "xgb_classifier",
+      "paradigm": "Supervised Multi-Class Fault Diagnosis",
+      "algorithm": "XGBoost Classifier",
+      "features": [
+        "voltage_V",
+        "current_A",
+        "battery_temp_C",
+        "ambient_temp_C"
+      ],
+      "training_samples": 180,
+      "test_samples": 60,
+      "contamination": null,
+      "multiclass_accuracy": 0.95,
+      "macro_f1": 0.9496,
+      "class_labels": [
+        "High_Battery_Temperature",
+        "High_Current",
+        "Hot_Environment",
+        "None",
+        "Overvoltage",
+        "Undervoltage"
+      ],
+      "multiclass_confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "feature_importances": {
+        "voltage_V": 0.2639,
+        "current_A": 0.239,
+        "battery_temp_C": 0.208,
+        "ambient_temp_C": 0.2891
+      },
+      "edge_exported": false
+    }
+  ]
+}

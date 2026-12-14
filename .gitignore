@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.vite/
+
+# Local AI skill folder
+.agent/
+
+# Local secrets / hardware config
+hardware/esp32_firmware/config.h
+
+# Runtime logs & temp
+*.log
+.DS_Store
+Thumbs.db
