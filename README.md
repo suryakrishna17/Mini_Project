@@ -1,15 +1,16 @@
 <div align="center">
 
-  [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Sans&weight=800&size=30&pause=1000&color=10B981&center=true&vCenter=true&width=820&lines=EV+FaultGuard+%E2%80%94+Edge-AI+Battery+Telemetry;Dual-Paradigm+Anomaly+%26+Fault+Diagnosis;ESP32+C%2B%2B+Inference+%2B+Live+Wi-Fi+Retraining;Real-Time+BMS+Safety+Engine+%26+Virtual+TFT)](https://git.io/typing-svg)
+  [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Sans&weight=800&size=28&pause=1000&color=10B981&center=true&vCenter=true&width=880&lines=Edge-Based+Electric+Vehicle+Battery+Monitoring+And+Anomaly+Detection;EV+FaultGuard+%E2%80%94+Dual-Paradigm+Anomaly+%26+Fault+Diagnosis;ESP32+C%2B%2B+Inference+%2B+Live+Wi-Fi+Retraining;B.M.S.+College+of+Engineering+%E2%80%A2+Dept.+of+CSE+(Sep%E2%80%93Dec+2026))](https://git.io/typing-svg)
 
   <br>
 
   *Full-Stack Electric Vehicle Battery Monitoring, Multi-Class Fault Diagnosis & Edge-Deployed Isolation Forest Telemetry.*
   <br>
-  **Edge-AI BMS Prototype · Unsupervised + Supervised ML · ESP32 + Wokwi Simulation**
+  **5th Semester Mini Project · Department of Computer Science and Engineering · B.M.S. College of Engineering**
 
   <br>
 
+  [![SDG 7](https://img.shields.io/badge/SDG_7-Affordable_%26_Clean_Energy-FCC30B?style=for-the-badge&logo=unitednations&logoColor=black)](https://sdgs.un.org/goals/goal7)
   [![Python](https://img.shields.io/badge/Python_3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
   [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
   [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -20,6 +21,27 @@
   [![ESP32](https://img.shields.io/badge/ESP32_Edge_C++-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
 
 </div>
+
+---
+
+## 🎓 Project Information & Academic Profile
+
+| Field | Details |
+|---|---|
+| **Project Title** | **Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection** *(EV FaultGuard)* |
+| **Project Guide** | **Dr. Umadevi V** — Professor, Department of Computer Science and Engineering, B.M.S. College of Engineering |
+| **College Affiliation** | Undergraduate, 5th semester, Department of Computer Science and Engineering, B.M.S. College of Engineering, P.O. Box No.: 1908, Bull Temple Road, Bengaluru, Karnataka, 560019, India |
+| **Project Duration** | **Sep-2026 to Dec-2026** |
+| **SDG Alignment** | **SDG 7: Affordable and Clean Energy** — *Target 7.3: Improve energy efficiency* |
+
+### 👥 Team Members
+
+| Name | USN |
+|---|---|
+| **Saachi R Katti** | `1BF24CS259` |
+| **Surya Krishna** | `1BF24CS307` |
+| **Rohan Raghu Prasad** | `1BF24CS255` |
+| **Rudra Singh** | `1BF24CS257` |
 
 ---
 
@@ -69,10 +91,10 @@ Side-by-side evaluation of all four trained models (`iforest_a`, `iforest_b`, `r
 - **Interactive Confusion Matrices:** Inspect 2×2 binary matrices for Isolation Forests and 6×6 multi-class matrices for Random Forest / XGBoost.
 - **Feature Importances:** Visualizes relative sensor contribution (`voltage_V`, `current_A`, `battery_temp_C`, `ambient_temp_C`).
 
-### 3. Dataset Explorer (240 Samples)
-Interactive audit of the reference dataset (`data/ev_battery_dataset.csv` & `data/ev_battery_test_data.xlsx`):
-- **Scenario Range Cards:** Per-scenario `min`–`max` envelopes across voltage, current, battery temperature, and ambient temperature.
-- **Filterable Telemetry Table:** Filter and inspect all 240 labeled samples in-browser.
+### 3. Dataset Explorer (`240` Labeled + `20` Captured Readings)
+Interactive audit of both datasets included in `data/`:
+- **Reference Training Dataset (`data/ev_battery_dataset.csv` & `ev_battery_test_data.xlsx`):** 240 rows across 6 scenarios with per-scenario `min`–`max` envelopes across voltage, current, battery temperature, and ambient temperature.
+- **Captured ESP32 Serial & Log Sample (`data/battery_readings.csv`):** 20 exported readings (`15` historical dataset rows + `5` live ESP32 serial captures with DHT22 `humidity_percent` and `Undervoltage` anomaly flags).
 
 ### 4. ESP32 & Wi-Fi Operations
 Unified hardware control deck:
@@ -219,7 +241,8 @@ python -m pytest -v
 │   └── hardware_wiring.svg      # ESP32 sensor & display wiring schematic
 ├── data/
 │   ├── ev_battery_test_data.xlsx
-│   └── ev_battery_dataset.csv
+│   ├── ev_battery_dataset.csv
+│   └── battery_readings.csv     # 15 dataset preview rows + 5 live ESP32 serial captures
 ├── models/                      # Trained .pkl models & fault label encoder
 ├── outputs/                     # model_metrics.json, dataset_profile.json
 ├── tests/                       # Pytest suite (API, ML/dataset, C++ export parity, safety, serial)
@@ -252,6 +275,16 @@ All endpoints are served under `/api` on `http://127.0.0.1:8000`:
 
 ---
 
+---
+
+## 📚 Research References
+
+1. **Base Paper:** Li, J., Che, Y., Zhang, K., Liu, H., Zhuang, Y., Liu, C. and Hu, X., 2024. *Efficient battery fault monitoring in electric vehicles: Advancing from detection to quantification.* Energy, 313, p.134150.
+2. **Reference Paper:** Sujit, K., Ramaswamy, K.C., Mathiyalagan, S.R., Giri, J. and Kanan, M., 2025. *An efficient battery management system for electric vehicles using IoT & Blockchain.* Results in Engineering, 27, p.106284.
+3. **Reference Paper:** Insia, K., Ahmed, A., Jahan, E., Ahmad, S., Barua, S., Ali, I., Hazari, M.R. and Mannan, M.A., 2023. *IoT-based smart battery management and monitoring system for electric vehicles.* AIUB Journal of Science and Engineering, 22(2), pp.181–188.
+
+---
+
 <div align="center">
-  <i>EV FaultGuard · Edge-AI Battery Telemetry & Fault Intelligence · Built from <code>ev_battery_fault</code> for <code>Mini_Project</code>.</i>
+  <i>Edge-Based Electric Vehicle Battery Monitoring And Anomaly Detection · Department of CSE, B.M.S. College of Engineering (Sep–Dec 2026).</i>
 </div>

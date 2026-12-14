@@ -9,6 +9,7 @@ def test_api_health_dataset_models_and_predict():
 
         ds = client.get("/api/dataset").json()
         assert ds["profile"]["total_rows"] == 240
+        assert len(ds["hardware_capture"]) == 20
 
         models = client.get("/api/models").json()
         assert len(models["comparison"]) >= 4

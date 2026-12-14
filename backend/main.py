@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from backend.dataset import build_dataset_profile, load_raw_dataset
+from backend.dataset import build_dataset_profile, load_hardware_capture, load_raw_dataset
 from backend.inference import (
     SCENARIO_PRESETS,
     clear_model_cache,
@@ -172,6 +172,7 @@ def get_dataset(
         "profile": profile,
         "presets": SCENARIO_PRESETS,
         "rows": rows,
+        "hardware_capture": load_hardware_capture(),
     }
 
 

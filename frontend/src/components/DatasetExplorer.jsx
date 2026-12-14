@@ -4,8 +4,10 @@ import { Database, Filter } from 'lucide-react'
 export default function DatasetExplorer({ datasetData }) {
   const profile = datasetData?.profile
   const rows = datasetData?.rows || []
+  const hardwareRows = datasetData?.hardware_capture || []
   const scenarios = profile?.scenarios || {}
   const [selectedScenario, setSelectedScenario] = useState('All')
+  const [activeView, setActiveView] = useState('reference')
 
   const filtered =
     selectedScenario === 'All'
@@ -14,6 +16,84 @@ export default function DatasetExplorer({ datasetData }) {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => setActiveView('reference')}
+          className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+            activeView === 'reference'
+              ? 'bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-400/40'
+              : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          Reference Training Dataset ({profile?.total_rows || rows.length})
+        </button>
+        <button
+          onClick={() => setActiveView('hardware')}
+          className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+            activeView === 'hardware'
+              ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/40'
+              : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          Captured ESP32 Serial & Log Sample ({hardwareRows.length})
+        </button>
+      </div>
+
+      {activeView === 'hardware' ? (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+            <Database className="h-4 w-4 text-emerald-400" />
+            <span>Captured Hardware & Log Readings (data/battery_readings.csv)</span>
+          </div>
+          <p className="mt-1 text-xs text-slate-400">
+            Contains 15 historical dataset log rows plus 5 live ESP32 serial test captures with
+            humidity and Undervoltage anomaly flags.
+          </p>
+          <div className="mt-4 max-h-96 overflow-auto rounded-xl border border-slate-800">
+            <table className="w-full text-left font-mono text-xs">
+              <thead className="sticky top-0 bg-slate-950 text-slate-400">
+                <tr>
+                  <th className="px-3 py-2.5">Timestamp</th>
+                  <th className="px-3 py-2.5">Voltage (V)</th>
+                  <th className="px-3 py-2.5">Current (A)</th>
+                  <th className="px-3 py-2.5">Bat Temp (°C)</th>
+                  <th className="px-3 py-2.5">Amb Temp (°C)</th>
+                  <th className="px-3 py-2.5">Humidity (%)</th>
+                  <th className="px-3 py-2.5">Source</th>
+                  <th className="px-3 py-2.5">Fault Type</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70">
+                {hardwareRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-800/40">
+                    <td className="px-3 py-2 text-slate-300">{row.timestamp}</td>
+                    <td className="px-3 py-2 text-emerald-300">{Number(row.voltage_V).toFixed(3)}</td>
+                    <td className="px-3 py-2 text-sky-300">{Number(row.current_A).toFixed(3)}</td>
+                    <td className="px-3 py-2 text-amber-300">{Number(row.battery_temp_C).toFixed(2)}</td>
+                    <td className="px-3 py-2 text-slate-200">{Number(row.ambient_temp_C).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-slate-300">
+                      {row.humidity_percent != null ? `${Number(row.humidity_percent).toFixed(1)}%` : '—'}
+                    </td>
+                    <td className="px-3 py-2">
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          row.source === 'serial'
+                            ? 'bg-cyan-500/15 text-cyan-300'
+                            : 'bg-slate-700/60 text-slate-300'
+                        }`}
+                      >
+                        {row.source}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2 text-rose-300">{row.fault_type || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : (
+        <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Object.entries(scenarios).map(([name, info]) => {
           const isNormal = info.fault_label === 0
@@ -132,6 +212,8 @@ export default function DatasetExplorer({ datasetData }) {
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   )
 }

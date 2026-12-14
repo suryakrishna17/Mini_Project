@@ -8,8 +8,10 @@ import pytest
 from backend.dataset import (
     CORE_FEATURES,
     CSV_DATASET_PATH,
+    HARDWARE_CAPTURE_PATH,
     XLSX_DATASET_PATH,
     build_dataset_profile,
+    load_hardware_capture,
     load_raw_dataset,
 )
 from backend.ml_pipeline import (
@@ -36,6 +38,16 @@ def test_csv_and_xlsx_datasets_match():
         "High_Current",
         "Hot_Environment",
     }
+
+
+def test_hardware_capture_csv_loads():
+    rows = load_hardware_capture(HARDWARE_CAPTURE_PATH)
+    assert len(rows) == 20
+    serial_rows = [r for r in rows if r["source"] == "serial"]
+    dataset_rows = [r for r in rows if r["source"] == "dataset"]
+    assert len(serial_rows) == 5
+    assert len(dataset_rows) == 15
+    assert all(r["fault_type"] == "Undervoltage" for r in serial_rows)
 
 
 def test_train_all_models_produces_metrics_and_artifacts():

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CSV_DATASET_PATH = DATA_DIR / "ev_battery_dataset.csv"
 XLSX_DATASET_PATH = DATA_DIR / "ev_battery_test_data.xlsx"
+HARDWARE_CAPTURE_PATH = DATA_DIR / "battery_readings.csv"
 
 CORE_FEATURES = [
     "voltage_V",
@@ -125,6 +126,14 @@ def build_dataset_profile(df: pd.DataFrame) -> dict:
         "columns": list(df.columns),
         "scenarios": scenarios,
     }
+
+
+def load_hardware_capture(path: Path = HARDWARE_CAPTURE_PATH) -> list[dict]:
+    """Load the captured ESP32 serial & preview readings CSV."""
+    if not path.exists():
+        return []
+    df = pd.read_csv(path)
+    return df.where(pd.notna(df), None).to_dict(orient="records")
 
 
 def export_clean_csv(
