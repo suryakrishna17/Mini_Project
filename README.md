@@ -244,6 +244,9 @@ python -m pytest -v
 │   ├── ev_battery_dataset.csv
 │   └── battery_readings.csv     # 15 dataset preview rows + 5 live ESP32 serial captures
 ├── docs/
+│   ├── presentation/
+│   │   ├── Edge_Based_EV_Battery_Monitoring_Presentation.pptx  # 18-slide BMSCE deck
+│   │   └── build_ppt.py                                      # PPTX deck builder
 │   └── report/
 │       ├── Edge_Based_EV_Battery_Monitoring_Report.pdf   # 24-page BMSCE 23CS5PWMIP PDF report
 │       ├── Edge_Based_EV_Battery_Monitoring_Report.docx  # Microsoft Word report matching template
@@ -294,12 +297,14 @@ Complete academic project reports formatted to the official **B.M.S. College of 
 | **Word Document (`.docx`)** | [`Edge_Based_EV_Battery_Monitoring_Report.docx`](docs/report/Edge_Based_EV_Battery_Monitoring_Report.docx) | Editable `.docx` (`Times New Roman 12pt`, `1.5` line spacing, VTU & BMSCE cover logos, tables, 300-DPI figures, and formatted citations) |
 | **Compiled PDF** | [`Edge_Based_EV_Battery_Monitoring_Report.pdf`](docs/report/Edge_Based_EV_Battery_Monitoring_Report.pdf) | 24-page submission-ready PDF with auto-indexed TOC, List of Figures, List of Tables, Chapters 1–7, Bibliography (`[1]`–`[16]`), and Appendix A |
 | **LaTeX Source (Overleaf)** | [`main.tex`](docs/report/main.tex) | Complete `.tex` source with [`VTU-Logojpg.jpg`](docs/report/VTU-Logojpg.jpg) and [`bmscelogo.jpg`](docs/report/bmscelogo.jpg) |
+| **Presentation Deck (`.pptx`)** | [`Edge_Based_EV_Battery_Monitoring_Presentation.pptx`](docs/presentation/Edge_Based_EV_Battery_Monitoring_Presentation.pptx) | 18-slide BMSCE-themed PowerPoint deck matching the official template |
 
 ```powershell
-# Regenerate 300-DPI figures, PDF, and DOCX from code & metrics
+# Regenerate 300-DPI figures, PDF, DOCX, and PPTX from code & metrics
 python docs/report/generate_report_assets.py
 python docs/report/build_report.py
 python docs/report/build_docx.py
+python docs/presentation/build_ppt.py
 ```
 
 ---
