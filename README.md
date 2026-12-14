@@ -244,7 +244,15 @@ python -m pytest -v
 │   ├── ev_battery_dataset.csv
 │   └── battery_readings.csv     # 15 dataset preview rows + 5 live ESP32 serial captures
 ├── docs/
-│   └── report/                  # BMSCE 23CS5PWMIP report PDF, generators & figures
+│   └── report/
+│       ├── Edge_Based_EV_Battery_Monitoring_Report.pdf   # 24-page BMSCE 23CS5PWMIP PDF report
+│       ├── Edge_Based_EV_Battery_Monitoring_Report.docx  # Microsoft Word report matching template
+│       ├── main.tex                                      # Overleaf-ready LaTeX source
+│       ├── VTU-Logojpg.jpg & bmscelogo.jpg               # Official VTU and BMSCE emblems
+│       ├── generate_report_assets.py                     # 300-DPI figure generator
+│       ├── report_content.py                             # Shared structured report content
+│       ├── build_report.py & build_docx.py               # PDF & DOCX builders
+│       └── figures/                                      # Architecture, dataset & ML plots
 ├── models/                      # Trained .pkl models & fault label encoder
 ├── outputs/                     # model_metrics.json, dataset_profile.json
 ├── tests/                       # Pytest suite (API, ML/dataset, C++ export parity, safety, serial)
@@ -276,6 +284,23 @@ All endpoints are served under `/api` on `http://127.0.0.1:8000`:
 | `POST` | `/api/serial/read` | Read one telemetry line from a connected ESP32 COM port |
 
 ---
+
+## 📄 Project Report & Documentation (`23CS5PWMIP`)
+
+Complete academic project reports formatted to the official **B.M.S. College of Engineering (`23CS5PWMIP`)** specification are available in [`docs/report/`](docs/report/):
+
+| Format | File | Description |
+|---|---|---|
+| **Word Document (`.docx`)** | [`Edge_Based_EV_Battery_Monitoring_Report.docx`](docs/report/Edge_Based_EV_Battery_Monitoring_Report.docx) | Editable `.docx` (`Times New Roman 12pt`, `1.5` line spacing, VTU & BMSCE cover logos, tables, 300-DPI figures, and formatted citations) |
+| **Compiled PDF** | [`Edge_Based_EV_Battery_Monitoring_Report.pdf`](docs/report/Edge_Based_EV_Battery_Monitoring_Report.pdf) | 24-page submission-ready PDF with auto-indexed TOC, List of Figures, List of Tables, Chapters 1–7, Bibliography (`[1]`–`[16]`), and Appendix A |
+| **LaTeX Source (Overleaf)** | [`main.tex`](docs/report/main.tex) | Complete `.tex` source with [`VTU-Logojpg.jpg`](docs/report/VTU-Logojpg.jpg) and [`bmscelogo.jpg`](docs/report/bmscelogo.jpg) |
+
+```powershell
+# Regenerate 300-DPI figures, PDF, and DOCX from code & metrics
+python docs/report/generate_report_assets.py
+python docs/report/build_report.py
+python docs/report/build_docx.py
+```
 
 ---
 
