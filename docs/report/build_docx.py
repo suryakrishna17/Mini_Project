@@ -140,6 +140,7 @@ def build_docx() -> None:
         st.font.size = Pt(sz)
         st.font.bold = True
         st.font.color.rgb = RGBColor(0, 0, 0)
+        st.paragraph_format.keep_with_next = True
 
     front_sec = doc.sections[0]
     _configure_section_margins(front_sec)
